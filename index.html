@@ -342,7 +342,7 @@
   // record) when a new world record is ratified. The mile values in the
   // HTML above are just what shows before the file loads.
   var worldRecords = {};
-  fetch("data/records.json")
+  fetch("data/records.json", { cache: "no-cache" })
     .then(function (res) { return res.json(); })
     .then(function (data) {
       worldRecords = data.events || {};
@@ -377,7 +377,7 @@
     return div.innerHTML;
   }
 
-  fetch("data/news.json")
+  fetch("data/news.json", { cache: "no-cache" })
     .then(function (res) { return res.json(); })
     .then(function (data) {
       var list = document.getElementById("news-list");
@@ -410,7 +410,7 @@
     });
 
   function renderTopTwo(jsonPath, containerId) {
-    fetch(jsonPath)
+    fetch(jsonPath, { cache: "no-cache" })
       .then(function (res) { return res.json(); })
       .then(function (data) {
         var container = document.getElementById(containerId);
@@ -437,7 +437,7 @@
   renderTopTwo("data/articles.json", "longrun-list");
   renderTopTwo("data/reviews.json", "reviews-list");
 
-  fetch("data/roundups.json")
+  fetch("data/roundups.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var items = (d.items || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -448,7 +448,7 @@
     })
     .catch(function () {});
 
-  fetch("data/sc-races.json")
+  fetch("data/sc-races.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var today = new Date().toISOString().slice(0, 10);
