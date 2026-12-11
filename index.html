@@ -457,7 +457,15 @@
       if (!list.length) { el.innerHTML = "<li>No races listed right now.</li>"; return; }
       el.innerHTML = list.map(function (r) {
         var dt = new Date(r.date + "T12:00:00");
-        var day = dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        var wk = function (x) { return x.toLocaleDateString("en-US", { weekday: "short" }); };
+        var mo = function (x) { return x.toLocaleDateString("en-US", { month: "short" }); };
+        var day = wk(dt) + ", " + mo(dt) + " " + dt.getDate();
+        if (r.end_date) {
+          // Multi-day race weekend, e.g. "Fri-Sat, Dec 11-12"
+          var end = new Date(r.end_date + "T12:00:00");
+          day = wk(dt) + "-" + wk(end) + ", " + mo(dt) + " " + dt.getDate() + "-" +
+            (end.getMonth() === dt.getMonth() ? "" : mo(end) + " ") + end.getDate();
+        }
         return '<li><span class="wr-date">' + day + '</span> <a href="' + r.url + '" target="_blank" rel="noopener">' +
           escapeHtml(r.name) + '</a> <span class="wr-city">' + escapeHtml(r.city) + '</span></li>';
       }).join("");

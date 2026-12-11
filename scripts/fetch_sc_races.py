@@ -147,6 +147,15 @@ def esc(s):
     return html.escape(s or "", quote=True)
 
 
+def date_badge(d, end):
+    if not end:
+        return (f'      <div class="race-date"><div class="dow">{d.strftime("%a")}</div><div class="day">{d.day}</div>'
+                f'<div class="mon">{d.strftime("%b")}</div></div>\n')
+    mon = d.strftime("%b") if end.month == d.month else f'{d.strftime("%b")}-{end.strftime("%b")}'
+    return (f'      <div class="race-date range"><div class="dow">{d.strftime("%a")}-{end.strftime("%a")}</div>'
+            f'<div class="day">{d.day}-{end.day}</div><div class="mon">{mon}</div></div>\n')
+
+
 def render_page(data):
     """Writes the race list into races.html between the RACES markers as
     plain HTML (so search engines can read it), plus SportsEvent structured
@@ -163,7 +172,19 @@ def render_page(data):
         parts.append(f'  <section class="race-month"><h2>{label}</h2>')
         for r in rs:
             d = dt.date.fromisoformat(r["date"])
-            chips = "".join(f'<span class="race-chip">{esc(x)}</span>' for x in r["types"] if x != "Other")
+            end = dt.date.fromisoformat(r["end_date"]) if r.get("end_date") else None
+            if end:
+                # One chip per day, e.g. "Sat: Marathon, Half marathon"
+                by_day = {}
+                for e in r["events"]:
+                    if e["start"] and e["type"] != "Other":
+                        by_day.setdefault(e["start"][:10], set()).add(e["type"])
+                chips = "".join(
+                    f'<span class="race-chip">{dt.date.fromisoformat(day).strftime("%a")}: '
+                    f'{esc(", ".join(sorted(kinds)))}</span>'
+                    for day, kinds in sorted(by_day.items()))
+            else:
+                chips = "".join(f'<span class="race-chip">{esc(x)}</span>' for x in r["types"] if x != "Other")
             if not r["registration_open"]:
                 chips += '<span class="race-chip closed">registration closed</span>'
             text = f'{r["name"]} {r["city"]} {r["region"]}'.lower()
@@ -171,8 +192,7 @@ def render_page(data):
             parts.append(
                 f'    <article class="race-item" data-region="{esc(r["region"])}" data-types="{esc("|".join(r["types"]))}" '
                 f'data-virtual="{1 if r["virtual"] else 0}" data-text="{esc(text)}">\n'
-                f'      <div class="race-date"><div class="dow">{d.strftime("%a")}</div><div class="day">{d.day}</div>'
-                f'<div class="mon">{d.strftime("%b")}</div></div>\n'
+                + date_badge(d, end) +
                 f'      <div class="race-info"><h3><a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a></h3>\n'
                 f'        <p class="race-where">{where}</p><div class="race-chips">{chips}</div></div>\n'
                 f'    </article>')
@@ -182,7 +202,8 @@ def render_page(data):
         events.append({
             "@type": "SportsEvent",
             "name": r["name"],
-            "startDate": next((e["start"] for e in r["events"] if e["start"]), r["date"]),
+            "startDate": min((e["start"] for e in r["events"] if e["start"]), default=r["date"]),
+            "endDate": max((e["start"] for e in r["events"] if e["start"]), default=r.get("end_date") or r["date"]),
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "location": {"@type": "Place", "name": r["city"] or "South Carolina",
@@ -219,19 +240,30 @@ def main():
             continue
         events = []
         for e in r.get("events") or []:
+            ename = (e.get("name") or "").strip()
+            # Skip placeholder events and virtual add-ons of in-person races.
+            if re.search(r"\btest event\b", ename, re.I) or "virtual" in ename.lower():
+                continue
             start = parse_date(e.get("start_time"))
             events.append({
-                "name": e.get("name"),
+                "name": ename,
                 "distance": e.get("distance"),
                 "type": distance_bucket(e.get("distance")),
                 "start": start.strftime("%Y-%m-%dT%H:%M") if start else None,
             })
         types = sorted({e["type"] for e in events if e["type"]})
         is_virtual = "virtual" in (r.get("name") or "").lower()
+        # Multi-day race weekends (e.g. a Friday 5K + Saturday marathon):
+        # RunSignup's next_date is the FIRST day. Keep that for sorting, but
+        # record the last day too so the page can show the whole range and
+        # which event falls on which day.
+        event_days = sorted({e["start"][:10] for e in events if e["start"]})
+        end_date = event_days[-1] if event_days and event_days[-1] > when.date().isoformat() else None
         out.append({
             "id": r.get("race_id"),
             "name": html.unescape(r.get("name") or ""),
             "date": when.date().isoformat(),
+            "end_date": end_date,
             "city": (addr.get("city") or "").strip(),
             "region": region_for(addr.get("city")),
             "url": r.get("url"),

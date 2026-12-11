@@ -120,6 +120,9 @@ def sc_races_section(post_date):
     rows = []
     for r in soon[:15]:
         d = dt.date.fromisoformat(r["date"]).strftime("%a %b %-d")
+        if r.get("end_date"):
+            end = dt.date.fromisoformat(r["end_date"])
+            d += "-" + end.strftime("%a %-d" if end.month == dt.date.fromisoformat(r["date"]).month else "%a %b %-d")
         kinds = ", ".join(t for t in r.get("types", []) if t != "Other")
         rows.append(f'    <li><strong>{d}</strong> &middot; <a href="{attr(r["url"])}" target="_blank" rel="noopener">'
                     f'{html.escape(r["name"])}</a> &middot; {html.escape(r.get("city") or "SC")}'

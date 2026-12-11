@@ -738,3 +738,5 @@ a.week-card:hover strong { color: var(--orange); }
 .recipe-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
 .recipe-facts span { background: var(--section-alt); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--navy); }
 .recipe-facts span.to-cook { background: #E8622C1f; color: #c44f1f; }
+.race-date.range { flex-basis: 64px; }
+.race-date.range .day { font-size: 17px; padding: 2px 0; }
