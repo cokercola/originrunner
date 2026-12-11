@@ -66,26 +66,42 @@ def parse_date(s):
     return None
 
 
+UNIT_KM = {"k": 1.0, "km": 1.0, "m": 0.001, "mi": 1.609344, "mile": 1.609344, "miles": 1.609344,
+           "yd": 0.0009144, "yard": 0.0009144, "yards": 0.0009144}
+
+
+def distance_km(distance):
+    """'13.1 Miles' -> 21.08, '5K' -> 5.0, '400m' -> 0.4. None if unparseable."""
+    m = re.match(r"^\s*([\d.]+)\s*([a-z]+)\s*$", (distance or "").lower())
+    if not m or m.group(2) not in UNIT_KM:
+        return None
+    try:
+        return float(m.group(1)) * UNIT_KM[m.group(2)]
+    except ValueError:
+        return None
+
+
 def distance_bucket(distance):
-    d = (distance or "").lower().replace(" ", "")
-    if not d:
-        return "Other"
-    if "marathon" in d and "half" not in d or d in ("26.2mi", "42.2k", "42.195k"):
-        return "Marathon"
-    if "half" in d or d in ("13.1mi", "21.1k", "21.0975k"):
+    d = (distance or "").lower()
+    if "half" in d:
         return "Half marathon"
-    if d in ("5k", "3.1mi", "3.10mi"):
+    if "marathon" in d:
+        return "Marathon"
+    km = distance_km(distance)
+    if km is None:
+        return "Other"
+    if km <= 2.5:
+        return "1 mile / fun run"
+    if 4.8 <= km <= 5.2:
         return "5K"
-    if d in ("10k", "6.2mi", "6.21mi"):
+    if 9.8 <= km <= 10.2:
         return "10K"
-    m = re.match(r"([\d.]+)(k|km|mi|mile|miles)$", d)
-    if m:
-        val = float(m.group(1))
-        km = val if m.group(2).startswith("k") else val * 1.609
-        if km > 42.3:
-            return "Ultra"
-        if km < 4.5:
-            return "1 mile / fun run"
+    if 20.9 <= km <= 21.3:
+        return "Half marathon"
+    if 42.0 <= km <= 42.4:
+        return "Marathon"
+    if km > 42.4:
+        return "Ultra"
     return "Other"
 
 
@@ -197,7 +213,9 @@ def main():
         if (addr.get("state") or "").upper() != STATE:
             continue
         when = parse_date(r.get("next_date"))
-        if not when:
+        # Some listings are ongoing programs or teams with a stale next_date;
+        # only keep races actually coming up.
+        if not when or when.date() < dt.date.today():
             continue
         events = []
         for e in r.get("events") or []:
