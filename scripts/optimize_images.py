@@ -33,7 +33,7 @@ SRC_EXT = (".png", ".jpg", ".jpeg")
 
 # Pages whose <img> tags are cards/thumbnails rather than full-width photos.
 CARD_PAGES = {"index.html", "food.html", "reviews.html", "the-long-run.html",
-              "training-plans.html", "news.html"}
+              "training-plans.html", "news.html", "weekly.html", "races.html"}
 
 
 def is_photo(filename):
@@ -161,9 +161,10 @@ def rewrite_json(path, sizes):
 
 def main():
     sizes = build_variants()
-    pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith((".git", "node_modules"))]
+    pages = [p for p in glob.glob("**/*.html", recursive=True) if not p.startswith((".git", "node_modules", "templates"))]
     changed = [p for p in pages if rewrite_html(p, sizes)]
-    changed += [p for p in ("data/recipes.json", "data/reviews.json") if os.path.exists(p) and rewrite_json(p, sizes)]
+    changed += [p for p in ("data/recipes.json", "data/reviews.json", "data/articles.json", "data/roundups.json")
+                if os.path.exists(p) and rewrite_json(p, sizes)]
     print(f"Updated {len(changed)} files: {', '.join(changed) if changed else 'none'}")
 
 

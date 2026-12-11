@@ -1,8 +1,9 @@
-name: Optimize images
+name: Build site
 
-# Runs whenever a photo or page is pushed. Makes web-sized WebP/JPEG copies
-# of any new photo in assets/ and points the pages at them (see
-# scripts/optimize_images.py). Commits only if something changed.
+# Runs whenever a photo, page or data file is pushed:
+#  1. scripts/optimize_images.py - web-sized copies of new photos
+#  2. scripts/build_site.py      - listing pages + sitemap from data/*.json
+# Commits only if something changed.
 on:
   push:
     branches: [main]
@@ -11,13 +12,15 @@ on:
       - "**.html"
       - "data/recipes.json"
       - "data/reviews.json"
+      - "data/articles.json"
+      - "data/roundups.json"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: optimize-images
+  group: build-site
   cancel-in-progress: false
 
 jobs:
@@ -30,13 +33,15 @@ jobs:
           python-version: "3.12"
       - name: Install Pillow
         run: pip install pillow
-      - name: Optimize
+      - name: Optimize images
         run: python scripts/optimize_images.py
+      - name: Rebuild listings and sitemap
+        run: python scripts/build_site.py
       - name: Commit
         run: |
           git config user.name "originrunner-bot"
           git config user.email "actions@github.com"
-          git add -A assets data '*.html' '*/*.html'
-          git diff --staged --quiet || git commit -m "Optimize images [automated]"
+          git add -A assets data sitemap.xml '*.html' '*/*.html'
+          git diff --staged --quiet || git commit -m "Build site [automated]"
           git pull --rebase --autostash origin main
           git push

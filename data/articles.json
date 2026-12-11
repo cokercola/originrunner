@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "title": "Rules of the road: traffic safety for new runners",
+      "blurb": "Facing traffic, blind curves, and what to carry",
+      "url": "the-long-run/rules-of-the-road-traffic-safety-for-new-runners.html",
+      "image": "assets/road-safety-hero-600.webp",
+      "alt": "A group of runners on a road shoulder with an oncoming car in its own lane",
+      "tag": "beginner",
+      "tag_color": "#E8622C",
+      "date": "2026-07-18"
+    },
+    {
+      "title": "The unwritten rules of run club",
+      "blurb": "Etiquette, mindset, and what nobody tells you",
+      "url": "the-long-run/the-unwritten-rules-of-run-club.html",
+      "image": "assets/run-club-etiquette-hero-600.webp",
+      "alt": "A run club gathered around a picnic table before a group run",
+      "tag": "community",
+      "tag_color": "#E8622C",
+      "date": "2026-07-18"
+    },
+    {
+      "title": "What to wear for winter running in South Carolina",
+      "blurb": "Layering by temperature for our damp, in-between winters",
+      "url": "the-long-run/what-to-wear-winter-running-south-carolina.html",
+      "image": "assets/what-to-wear-winter-running-south-carolina-cover-600.webp",
+      "alt": "What to wear for winter running in South Carolina",
+      "tag": "gear",
+      "tag_color": "#E8622C",
+      "date": "2026-12-11",
+      "ai_assisted": true
+    }
+  ]
+}
