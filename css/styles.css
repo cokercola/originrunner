@@ -737,3 +737,4 @@ a.week-card:hover strong { color: var(--orange); }
 .ai-note { font-size: 14px; color: #777; font-style: italic; border-top: 1px solid #eee; padding-top: 16px; margin-top: 28px; }
 .recipe-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
 .recipe-facts span { background: var(--section-alt); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: var(--navy); }
+.recipe-facts span.to-cook { background: #E8622C1f; color: #c44f1f; }

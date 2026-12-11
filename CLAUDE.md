@@ -8,6 +8,8 @@ Three weekly posts are made with `scripts/new_post.py` from a JSON spec saved in
 - **Monday: The Weekly Mile** (`kind: roundup`) → `weekly/<date>.html`, listed on /weekly.html
 - **Wednesday: recipe** (`kind: recipe`) → `food/<slug>.html`, listed on /food.html
 - **Friday: Life outside the splits** (`kind: article`) → `the-long-run/<slug>.html`
+  Topic: the first unchecked item in `posts/long-run-topics.md` (Michael edits that list),
+  unless something timely fits better that week. Check it off with the post link after publishing.
 
 Workflow: write `posts/YYYY-MM-DD-<slug>.json` (see the docstring in `scripts/new_post.py`
 and the existing specs in `posts/` for the shape), run
@@ -15,8 +17,9 @@ and the existing specs in `posts/` for the shape), run
 
 ## Rules for generated content
 - **Honesty.** Never invent personal experiences, quotes, test results, or claims that
-  Michael made, ran, tested or ate something. new_post.py adds an AI-assistance note to
-  every generated post; don't remove it. Articles are bylined "OriginRunner".
+  Michael made, ran, tested or ate something. new_post.py marks recipes "On the to-cook list"
+  and adds a short AI-help note to every generated post; don't remove either. Articles are
+  bylined "OriginRunner". Michael removes the to-cook label himself once he's made a recipe.
 - **Accuracy.** Nutrition should be computed from the ingredient list, not guessed. Include
   safe cooking temperatures for meat/poultry/fish. Training and health advice stays general
   ("talk to a doctor" for anything medical). No supplement or dosing advice.
