@@ -62,6 +62,17 @@
       "tag": "recovery",
       "tag_color": "#E8622C",
       "date": "2026-05-15"
+    },
+    {
+      "title": "Sweet potato &amp; black bean turkey chili",
+      "blurb": "One pot, ~31g protein, and it freezes beautifully",
+      "url": "food/sweet-potato-black-bean-turkey-chili.html",
+      "image": "assets/sweet-potato-black-bean-turkey-chili-cover-600.webp",
+      "alt": "Sweet potato & black bean turkey chili",
+      "tag": "meal prep",
+      "tag_color": "#E8622C",
+      "date": "2026-12-11",
+      "ai_assisted": true
     }
   ]
 }

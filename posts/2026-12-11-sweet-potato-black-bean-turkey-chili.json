@@ -1,0 +1,69 @@
+{
+  "kind": "recipe",
+  "slug": "sweet-potato-black-bean-turkey-chili",
+  "title": "Sweet potato & black bean turkey chili",
+  "description": "A one-pot turkey chili with sweet potatoes and black beans: about 31g protein and 50g carbs per bowl for post-run recovery, and it freezes well for winter meal prep.",
+  "blurb": "One pot, ~31g protein, and it freezes beautifully",
+  "tag": "meal prep",
+  "category": "Main course",
+  "keywords": "turkey chili, sweet potato chili, high protein chili, runner recovery meal, meal prep",
+  "date": "2026-12-11",
+  "cover_sub": "~31g protein per bowl · one pot · freezes well",
+  "servings": 4,
+  "prep_minutes": 15,
+  "cook_minutes": 40,
+  "intro": [
+    "Cold-weather runs call for something warm waiting at home. This chili does the recovery math for you: lean turkey and black beans for protein, sweet potatoes for the carbs your legs just burned through, and a tomato base that soaks up a lot of spice without much fat.",
+    "It's one pot, it gets better on day two, and a batch splits neatly into four lunches or dinners for the week."
+  ],
+  "why_runners": [
+    "About 31g of protein per bowl to help muscles repair after a hard effort",
+    "Sweet potatoes and beans add roughly 50g of carbohydrate to refill glycogen",
+    "Black beans and veggies bring fiber, potassium and iron",
+    "Broth and tomatoes add fluid and a bit of sodium, useful after a sweaty run"
+  ],
+  "ingredients": [
+    {"heading": "", "items": [
+      "1 tbsp olive oil",
+      "1 lb 93% lean ground turkey",
+      "1 medium yellow onion, diced",
+      "1 red bell pepper, diced",
+      "3 cloves garlic, minced",
+      "2 medium sweet potatoes (about 1 lb), peeled and cut into 1/2-inch cubes",
+      "1 can (15 oz) black beans, drained and rinsed",
+      "1 can (14.5 oz) fire-roasted diced tomatoes, with juices",
+      "1 can (8 oz) tomato sauce",
+      "1 1/2 cups low-sodium chicken broth",
+      "1 tbsp lime juice"
+    ]},
+    {"heading": "Spices", "items": [
+      "2 tbsp chili powder",
+      "1 1/2 tsp ground cumin",
+      "1 tsp smoked paprika",
+      "1/2 tsp dried oregano",
+      "3/4 tsp salt, plus more to taste",
+      "1/4 tsp cayenne (optional, for heat)"
+    ]},
+    {"heading": "Toppings (optional)", "items": [
+      "Plain Greek yogurt",
+      "Chopped cilantro",
+      "Sliced avocado or green onion"
+    ]}
+  ],
+  "steps": [
+    "Heat the olive oil in a large pot or Dutch oven over medium-high heat. Add the turkey and cook, breaking it up, for 5 to 6 minutes until browned.",
+    "Add the onion and bell pepper and cook for 4 to 5 minutes until softened. Stir in the garlic and all the spices and cook for 1 minute, until fragrant.",
+    "Add the sweet potatoes, black beans, diced tomatoes, tomato sauce and broth. Stir and bring to a boil.",
+    "Reduce the heat to low, cover, and simmer for 25 to 30 minutes, stirring now and then, until the sweet potatoes are tender when pierced with a fork. The turkey should reach 165°F.",
+    "Uncover and simmer 5 more minutes if you want it thicker. Stir in the lime juice, then taste and add more salt if needed.",
+    "Serve topped with Greek yogurt, cilantro and avocado."
+  ],
+  "notes": [
+    "<strong>Smaller cubes cook faster.</strong> Keep the sweet potato around 1/2 inch so it's tender in the same time the flavors need to come together.",
+    "<strong>Swap the protein.</strong> 93% lean ground beef or chicken works the same way. For a vegetarian version, skip the meat and add a second can of beans.",
+    "<strong>Greek yogurt instead of sour cream</strong> adds a few more grams of protein per bowl.",
+    "<strong>More carbs for a big training day:</strong> serve over rice or with cornbread."
+  ],
+  "nutrition": {"calories": 440, "protein_g": 31, "carbs_g": 50, "fat_g": 13},
+  "meal_prep": "Cool the chili, then split it into four containers. It keeps 4 days in the fridge or up to 3 months in the freezer. Add toppings when you reheat, and stir in a splash of broth if it's thickened up."
+}

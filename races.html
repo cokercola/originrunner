@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NYPLF5D96B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NYPLF5D96B');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Carolina Race Calendar: 5Ks, Half Marathons &amp; More | OriginRunner</title>
+<meta name="description" content="Upcoming running races across South Carolina: 5Ks, 10Ks, half marathons, marathons and trail races in the Upstate, Midlands, Lowcountry, Grand Strand and Pee Dee.">
+<link rel="canonical" href="https://originrunner.com/races.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OriginRunner">
+<meta property="og:title" content="South Carolina Race Calendar: 5Ks, Half Marathons &amp; More | OriginRunner">
+<meta property="og:description" content="Upcoming running races across South Carolina: 5Ks, 10Ks, half marathons, marathons and trail races in the Upstate, Midlands, Lowcountry, Grand Strand and Pee Dee.">
+<meta property="og:url" content="https://originrunner.com/races.html">
+<meta property="og:image" content="https://originrunner.com/assets/social-previewOR.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/logo-icon-color.png">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="/" class="brand">
+    <img src="/assets/logo-icon.png" alt="OriginRunner logo" width="46" height="46">
+    <div class="brand-text">
+      <span class="wordmark"><span class="origin">ORIGIN</span><span class="runner">RUNNER</span></span>
+      <span class="tagline">Every mile has a start</span>
+    </div>
+  </a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="/news.html">news</a>
+    <a href="/the-long-run.html">the long run</a>
+    <a href="/reviews.html">reviews</a>
+    <a href="/food.html">food</a>
+    <a href="/training-plans.html">training plans</a>
+    <a href="/races.html" aria-current="page">SC races</a>
+    <a href="/tools/race-fueling-calculator.html">fuel calculator</a>
+  </nav>
+</header>
+<div class="breadcrumb"><a href="/">Home</a> / South Carolina races</div>
+<section class="section-hero">
+  <p class="eyebrow">Race calendar</p>
+  <h1>South Carolina races</h1>
+  <p>Upcoming 5Ks, 10Ks, halfs, marathons and trail races across the state, from the Upstate to the Grand Strand.</p>
+</section>
+<main class="section plain races-page">
+  <div class="race-filters" id="race-filters" hidden>
+    <input type="search" id="rf-q" placeholder="Search race or city" aria-label="Search race or city">
+    <select id="rf-region" aria-label="Region">
+      <option value="">All regions</option>
+      <option>Pee Dee</option><option>Grand Strand</option><option>Lowcountry</option>
+      <option>Midlands</option><option>Upstate</option><option>Other SC</option>
+    </select>
+    <select id="rf-type" aria-label="Distance">
+      <option value="">All distances</option>
+      <option>5K</option><option>10K</option><option>Half marathon</option><option>Marathon</option>
+      <option>Ultra</option><option>1 mile / fun run</option><option>Other</option>
+    </select>
+    <label class="rf-check"><input type="checkbox" id="rf-virtual" checked> Hide virtual races</label>
+  </div>
+  <p class="race-count" id="race-count"></p>
+<!--RACES:START-->
+  <p>Race listings are loading. Check back shortly.</p>
+<!--RACES:END-->
+  <p class="race-source">Listings come from <a href="https://runsignup.com" rel="noopener" target="_blank">RunSignup</a> and refresh twice a week. Races that register on other sites won't appear here. Always confirm details on the race's own page. Know a race we're missing? <a href="/contact.html">Tell us</a>.</p>
+</main>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll(".race-item"));
+  var months = Array.prototype.slice.call(document.querySelectorAll(".race-month"));
+  if (!items.length) return;
+  document.getElementById("race-filters").hidden = false;
+  var q = document.getElementById("rf-q"), region = document.getElementById("rf-region"),
+      type = document.getElementById("rf-type"), virt = document.getElementById("rf-virtual"),
+      count = document.getElementById("race-count");
+  try { var saved = localStorage.getItem("or-race-region"); if (saved) region.value = saved; } catch (e) {}
+  function apply() {
+    var text = q.value.trim().toLowerCase(), n = 0;
+    items.forEach(function (el) {
+      var ok = (!text || el.dataset.text.indexOf(text) !== -1) &&
+               (!region.value || el.dataset.region === region.value) &&
+               (!type.value || el.dataset.types.split("|").indexOf(type.value) !== -1) &&
+               (!virt.checked || el.dataset.virtual !== "1");
+      el.hidden = !ok; if (ok) n++;
+    });
+    months.forEach(function (m) { m.hidden = !m.querySelector(".race-item:not([hidden])"); });
+    count.textContent = n + " upcoming race" + (n === 1 ? "" : "s");
+    try { localStorage.setItem("or-race-region", region.value); } catch (e) {}
+  }
+  [q, region, type, virt].forEach(function (el) { el.addEventListener(el === q ? "input" : "change", apply); });
+  apply();
+})();
+</script>
+<footer class="site-footer">
+  <span class="footer-brand">ORIGIN<span class="runner">RUNNER</span></span>
+  <div class="footer-links">
+    <a href="/about.html">about</a>
+    <a href="/privacy.html">privacy</a>
+    <a href="/terms.html">terms</a>
+    <a href="/contact.html">contact</a>
+  </div>
+</footer>
+</body>
+</html>
