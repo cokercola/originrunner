@@ -19,8 +19,8 @@ FEEDS = [
     {"url": "https://ultrarunning.com/feed", "source": "UltraRunning Magazine", "color": "#97C459"},
 ]
 
-MAX_ITEMS = 4
-MAX_PER_SOURCE = 2
+MAX_ITEMS = 12       # the homepage shows the first 4; /news.html shows them all
+MAX_PER_SOURCE = 4
 EXCERPT_LEN = 160
 REQUEST_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -112,8 +112,13 @@ def proxy_image(url):
 def main():
     items = []
     for feed in FEEDS:
-        parsed = feedparser.parse(feed["url"])
-        for entry in parsed.entries[:5]:
+        # A browser-like User-Agent: some feeds return nothing to the default
+        # feedparser agent, which is why only one source was showing up.
+        parsed = feedparser.parse(feed["url"], agent=REQUEST_HEADERS["User-Agent"])
+        status = getattr(parsed, "status", "n/a")
+        print(f"{feed['source']}: HTTP {status}, {len(parsed.entries)} entries"
+              + (f" (parse problem: {parsed.bozo_exception})" if parsed.bozo and not parsed.entries else ""))
+        for entry in parsed.entries[:6]:
             pub = entry.get("published_parsed") or entry.get("updated_parsed")
             pub_dt = (
                 datetime.fromtimestamp(mktime(pub), tz=timezone.utc)

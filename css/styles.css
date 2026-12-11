@@ -14,6 +14,11 @@
 
 * { box-sizing: border-box; }
 
+/* Images carry width/height attributes so the browser can reserve space
+   before they load (no layout jump). height:auto keeps them in proportion
+   when CSS sets the width. Card/listing rules further down override this. */
+img { max-width: 100%; height: auto; }
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -612,7 +617,20 @@ a { color: inherit; }
 }
 /* Responsive */
 @media (max-width: 700px) {
-  .main-nav { display: none; }
+  /* Was display:none, which left phones with no way to navigate.
+     Now the menu drops to its own swipeable row under the logo. */
+  .site-header { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+  .main-nav {
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a { white-space: nowrap; font-size: 13px; }
+  .site-footer { flex-direction: column; gap: 12px; }
   .card-grid { grid-template-columns: 1fr; }
   .plans-row { flex-direction: column; }
   .world-record-cards { flex-direction: column; }
@@ -635,3 +653,34 @@ a { color: inherit; }
   height: 100%;
   object-fit: cover;
 }
+
+.world-record-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+}
+
+.main-nav a[aria-current="page"] { color: #ffffff; }
+
+/* --- Simple text pages (about, privacy, terms, contact) --- */
+.text-page { max-width: 720px; margin: 0 auto; padding: 32px 24px 56px; line-height: 1.65; }
+.text-page h1 { margin-top: 0; color: var(--navy); }
+.text-page h2 { margin-top: 32px; font-size: 19px; color: var(--navy); }
+.text-page .updated { color: var(--text-muted); font-size: 13px; }
+.contact-form { display: grid; gap: 14px; margin-top: 20px; }
+.contact-form label { font-size: 13px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 4px; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  font: inherit; font-size: 15px; background: #fff;
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form button {
+  justify-self: start; background: var(--orange); color: #fff; border: 0; border-radius: 8px;
+  padding: 11px 20px; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.contact-form button:disabled { opacity: 0.6; cursor: default; }
+.form-status { font-size: 14px; min-height: 1.2em; }
+.form-status.success { color: #1f8a4c; }
+.form-status.error { color: #c0392b; }
+.hp-field { position: absolute; left: -9999px; }

@@ -1,109 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://originrunner.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://originrunner.com/tools/race-fueling-calculator.html</loc>
-    <lastmod>2026-07-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://originrunner.com/the-long-run.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/the-long-run/rules-of-the-road-traffic-safety-for-new-runners.html</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://originrunner.com/about.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://originrunner.com/the-long-run/the-unwritten-rules-of-run-club.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://originrunner.com/contact.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.3</priority>
   </url>
-
-  <url>
-    <loc>https://originrunner.com/reviews.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/fuel/maurten-gel-100-review.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/shoes/mount-to-coast-h1-review.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/safety/sabre-runner-pepper-gel-review.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <url>
     <loc>https://originrunner.com/food.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/food/sausage-sweet-potato-brussels-apple-sheet-pan.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/food/teriyaki-beef-rice-bowls.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://originrunner.com/food/chicken-sweet-potato-power-bowls.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-05-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://originrunner.com/food/curried-sweet-potato-chickpea-sheet-pan.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-07-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/food/roasted-zucchini-chickpea-pasta-salad.html</loc>
+    <lastmod>2026-06-20</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://originrunner.com/food/salmon-sheet-pan-potatoes-asparagus.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-07-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/food/sausage-sweet-potato-brussels-apple-sheet-pan.html</loc>
+    <lastmod>2026-08-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/food/teriyaki-beef-rice-bowls.html</loc>
+    <lastmod>2026-08-19</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://originrunner.com/food/turkey-meatballs-potatoes-green-beans.html</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-06-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/fuel/maurten-gel-100-review.html</loc>
+    <lastmod>2026-08-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/hydration/lmnt-electrolyte-drink-review.html</loc>
+    <lastmod>2026-08-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/news.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://originrunner.com/about.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://originrunner.com/contact.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://originrunner.com/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/reviews.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/safety/sabre-runner-pepper-gel-review.html</loc>
+    <lastmod>2026-07-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/shoes/mount-to-coast-h1-review.html</loc>
+    <lastmod>2026-06-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://originrunner.com/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/the-long-run.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/the-long-run/rules-of-the-road-traffic-safety-for-new-runners.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/the-long-run/the-unwritten-rules-of-run-club.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/tools/race-fueling-calculator.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://originrunner.com/training-plans.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
