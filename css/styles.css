@@ -823,9 +823,9 @@ body.home { background: var(--cream); font-family: Inter, Arial, Helvetica, sans
 
 /* Shop Local spotlight */
 .home-card-dark { background: var(--navy); border-color: var(--navy); color: #fff; flex-direction: row; flex-wrap: wrap; gap: 24px; }
-.spot-photo { flex: 1 1 260px; min-height: 240px; border-radius: 14px; overflow: hidden; background: #1C2D54; }
+.spot-photo { flex: 1 1 220px; min-height: 240px; border-radius: 14px; overflow: hidden; background: #1C2D54; }
 .spot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.spot-body { flex: 1.2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.spot-body { flex: 1.2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .spot-badge {
   background: var(--orange); color: var(--navy); font-size: 11px; font-weight: 700;
