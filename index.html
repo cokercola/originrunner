@@ -76,6 +76,38 @@
         "@type": "Answer",
         "text": "The women's 5000m world record is 13:58.06, set by Beatrice Chebet (Kenya) in 2025."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the men's mile world record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The men's mile world record is 3:42.66, set by Josh Kerr (Great Britain) in London in 2026, breaking Hicham El Guerrouj's 3:43.13 from 1999."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the women's mile world record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The women's mile world record is 4:07.64, set by Faith Kipyegon (Kenya) in 2023."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the men's marathon world record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The men's marathon world record is 1:59:30, set by Sabastian Sawe (Kenya) at the 2026 London Marathon - the first official sub-two-hour marathon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the women's marathon world record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The women's marathon world record is 2:09:56, set by Ruth Chepng'etich (Kenya) in Chicago in 2024. The women-only record is 2:15:41, set by Tigst Assefa (Ethiopia) in London in 2026."
+      }
     }
   ]
 }
@@ -91,12 +123,12 @@
       <span class="tagline">Every mile has a start</span>
     </div>
   </a>
-  <nav class="main-nav">
-    <a href=#run-news>news</a>
-    <a href=#run-life>the long run</a>
-    <a href=#product-test>reviews</a>
-    <a href=#food-plans>food</a>
-    <a href=#training-plans>training plans</a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="/news.html">news</a>
+    <a href="/the-long-run.html">the long run</a>
+    <a href="/reviews.html">reviews</a>
+    <a href="/food.html">food</a>
+    <a href="/training-plans.html">training plans</a>
     <a href="/tools/race-fueling-calculator.html">fuel calculator</a>
   </nav>
 </header>
@@ -132,9 +164,10 @@
       <dl class="record-card women">
         <dt class="label" id="women-label">Women's mile world record</dt>
         <dd class="time" id="women-time">4:07.64</dd>
-        <dd class="meta" id="women-meta">Faith Kipyegon (KEN), 2025</dd>
+        <dd class="meta" id="women-meta">Faith Kipyegon (KEN), 2023</dd>
       </dl>
     </div>
+    <p class="world-record-note" id="records-verified"></p>
   </div>
 </section>
 
@@ -172,7 +205,7 @@
   </div>
   <div class="card-grid">
     <a href="/the-long-run/rules-of-the-road-traffic-safety-for-new-runners.html" class="card on-tint">
-      <div class="card-image"><img src="assets/road-safety-hero.png" alt="A group of runners on a road shoulder with an oncoming car in its own lane"></div>
+      <div class="card-image"><img loading="lazy" decoding="async" width="600" height="398" src="assets/road-safety-hero-600.webp" alt="A group of runners on a road shoulder with an oncoming car in its own lane"></div>
       <div class="card-body">
         <span class="card-tag" style="background:#E8622C22; color:#E8622C;">beginner</span>
         <h3>Rules of the road: traffic safety for new runners</h3>
@@ -180,7 +213,7 @@
       </div>
     </a>
     <a href="/the-long-run/the-unwritten-rules-of-run-club.html" class="card on-tint">
-  <div class="card-image"><img src="assets/run-club-etiquette-hero.png" alt="A run club gathered around a picnic table before a group run"></div>
+  <div class="card-image"><img loading="lazy" decoding="async" width="600" height="400" src="assets/run-club-etiquette-hero-600.webp" alt="A run club gathered around a picnic table before a group run"></div>
   <div class="card-body">
     <span class="card-tag" style="background:#E8622C22; color:#E8622C;">community</span>
     <h3>The unwritten rules of run club</h3>
@@ -307,73 +340,23 @@
 </footer>
 
 <script>
-  var worldRecords = {
-    "100m": {
-      label: "100m",
-      men: { time: "9.58", meta: "Usain Bolt (JAM), 2009" },
-      women: { time: "10.49", meta: "Florence Griffith-Joyner (USA), 1988" }
-    },
-    "200m": {
-      label: "200m",
-      men: { time: "19.19", meta: "Usain Bolt (JAM), 2009" },
-      women: { time: "21.34", meta: "Florence Griffith-Joyner (USA), 1988" }
-    },
-    "400m": {
-      label: "400m",
-      men: { time: "43.03", meta: "Wayde van Niekerk (RSA), 2016" },
-      women: { time: "47.60", meta: "Marita Koch (GDR), 1985" }
-    },
-    "800m": {
-      label: "800m",
-      men: { time: "1:40.91", meta: "David Rudisha (KEN), 2012" },
-      women: { time: "1:53.28", meta: "Jarmila Kratochvílová (TCH), 1983" }
-    },
-    "1500m": {
-      label: "1500m",
-      men: { time: "3:26.00", meta: "Hicham El Guerrouj (MAR), 1998" },
-      women: { time: "3:48.68", meta: "Faith Kipyegon (KEN), 2025" }
-    },
-    "mile": {
-      label: "mile",
-      men: { time: "3:42.66", meta: "Josh Kerr (GBR), 2026" },
-      women: { time: "4:07.64", meta: "Faith Kipyegon (KEN), 2023" }
-    },
-    "5000m": {
-      label: "5000m",
-      men: { time: "12:35.36", meta: "Joshua Cheptegei (UGA), 2020" },
-      women: { time: "13:58.06", meta: "Beatrice Chebet (KEN), 2025" }
-    },
-    "10000m": {
-      label: "10,000m",
-      men: { time: "26:11.00", meta: "Joshua Cheptegei (UGA), 2020" },
-      women: { time: "28:54.14", meta: "Beatrice Chebet (KEN), 2024" }
-    },
-    "hurdles_short": {
-      label: "110m / 100m hurdles",
-      men: { time: "12.80", meta: "Aries Merritt (USA), 110mH, 2012" },
-      women: { time: "12.12", meta: "Tobi Amusan (NGR), 100mH, 2022" }
-    },
-    "hurdles_400m": {
-      label: "400m hurdles",
-      men: { time: "45.94", meta: "Karsten Warholm (NOR), 2021" },
-      women: { time: "50.37", meta: "Sydney McLaughlin-Levrone (USA), 2024" }
-    },
-    "marathon": {
-      label: "marathon",
-      men: { time: "1:59:30", meta: "Sabastian Sawe (KEN), 2026" },
-      women: { time: "2:09:56", meta: "Ruth Chepng'etich (KEN), 2024" }
-    },
-    "long_jump": {
-      label: "long jump",
-      men: { time: "8.95m", meta: "Mike Powell (USA), 1991" },
-      women: { time: "7.52m", meta: "Galina Chistyakova (URS), 1988" }
-    },
-    "high_jump": {
-      label: "high jump",
-      men: { time: "2.45m", meta: "Javier Sotomayor (CUB), 1993" },
-      women: { time: "2.09m", meta: "Stefka Kostadinova (BUL), 1987" }
-    }
-  };
+  // Records live in data/records.json - update that file (one line per
+  // record) when a new world record is ratified. The mile values in the
+  // HTML above are just what shows before the file loads.
+  var worldRecords = {};
+  fetch("data/records.json")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      worldRecords = data.events || {};
+      var note = document.getElementById("records-verified");
+      if (note && data.verified) {
+        var d = new Date(data.verified + "T12:00:00");
+        note.textContent = "Ratified world records, checked " +
+          d.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+      }
+      updateWorldRecord(document.getElementById("distance-select").value);
+    })
+    .catch(function () {});
 
   function updateWorldRecord(eventKey) {
     var record = worldRecords[eventKey];
@@ -404,9 +387,9 @@
         list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No headlines available right now. Check back soon.</p>';
         return;
       }
-      list.innerHTML = data.items.map(function (item) {
+      list.innerHTML = data.items.slice(0, 4).map(function (item) {
         var thumb = item.image
-          ? '<img src="' + item.image + '" alt="" onerror="this.remove()">'
+          ? '<img src="' + item.image + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
           : '';
         return (
           '<div class="news-item">' +
@@ -440,7 +423,7 @@
         container.innerHTML = sorted.slice(0, 2).map(function (item) {
           return (
             '<a href="' + item.url + '" class="card on-tint">' +
-              '<div class="card-image"><img src="' + item.image + '" alt="' + escapeHtml(item.title) + '"></div>' +
+              '<div class="card-image"><img src="' + item.image + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async"></div>' +
               '<div class="card-body">' +
                 '<span class="card-tag" style="background:' + item.tag_color + '22; color:' + item.tag_color + ';">' + escapeHtml(item.tag) + '</span>' +
                 '<h3>' + item.title + '</h3>' +

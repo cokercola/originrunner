@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NYPLF5D96B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NYPLF5D96B');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact OriginRunner</title>
+<meta name="description" content="Get in touch with OriginRunner: questions, feedback, recipe help, or product review requests.">
+<link rel="canonical" href="https://originrunner.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OriginRunner">
+<meta property="og:title" content="Contact OriginRunner">
+<meta property="og:description" content="Get in touch with OriginRunner: questions, feedback, recipe help, or product review requests.">
+<meta property="og:url" content="https://originrunner.com/contact.html">
+<meta property="og:image" content="https://originrunner.com/assets/social-previewOR.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/logo-icon-color.png">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="/" class="brand">
+    <img src="/assets/logo-icon.png" alt="OriginRunner logo" width="46" height="46">
+    <div class="brand-text">
+      <span class="wordmark"><span class="origin">ORIGIN</span><span class="runner">RUNNER</span></span>
+      <span class="tagline">Every mile has a start</span>
+    </div>
+  </a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="/news.html">news</a>
+    <a href="/the-long-run.html">the long run</a>
+    <a href="/reviews.html">reviews</a>
+    <a href="/food.html">food</a>
+    <a href="/training-plans.html">training plans</a>
+    <a href="/tools/race-fueling-calculator.html">fuel calculator</a>
+  </nav>
+</header>
+<main class="text-page">
+  <p class="eyebrow">Contact</p>
+  <h1>Get in touch</h1>
+  <p>Questions, feedback, a recipe that didn't turn out, or something you'd like reviewed. Every message gets read.</p>
+  <form class="contact-form" id="contact-form">
+    <div><label for="name">Name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+    <div><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+    <div><label for="reason">What's it about?</label>
+      <select id="reason" name="reason" required>
+        <option value="">Select one</option>
+        <option>Feedback</option>
+        <option>Recipe question</option>
+        <option>Gear or review question</option>
+        <option>Product review request</option>
+        <option>Something's broken on the site</option>
+        <option>Other</option>
+      </select></div>
+    <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+    <div class="hp-field" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" id="submit-btn">Send message</button>
+    <div class="form-status" id="form-status" role="status"></div>
+  </form>
+  <p style="font-size:13px; color:var(--text-muted); margin-top:24px;">Your name and email are only used to reply to you. See the <a href="/privacy.html">privacy policy</a>.</p>
+</main>
+<script>
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyJZ_AOHR4fwC2Wc53eoicl40XamVirElEk5Dz-9jJDGBcT3Ha3bcKyHJqbhVTrcekx/exec";
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (document.getElementById("website").value) return; // spam bot
+    var btn = document.getElementById("submit-btn");
+    var status = document.getElementById("form-status");
+    btn.disabled = true; btn.textContent = "Sending...";
+    status.textContent = ""; status.className = "form-status";
+    var payload = {
+      site: "OriginRunner",
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      reason: "[OriginRunner] " + document.getElementById("reason").value,
+      message: document.getElementById("message").value,
+      page: window.location.href
+    };
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) })
+      .then(function () {
+        status.textContent = "Message sent. Thanks for reaching out!";
+        status.classList.add("success");
+        document.getElementById("contact-form").reset();
+      })
+      .catch(function () {
+        status.textContent = "Something went wrong. Please try again.";
+        status.classList.add("error");
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = "Send message"; });
+  });
+</script>
+<footer class="site-footer">
+  <span class="footer-brand">ORIGIN<span class="runner">RUNNER</span></span>
+  <div class="footer-links">
+    <a href="/about.html">about</a>
+    <a href="/privacy.html">privacy</a>
+    <a href="/terms.html">terms</a>
+    <a href="/contact.html">contact</a>
+  </div>
+</footer>
+</body>
+</html>

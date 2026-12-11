@@ -1,0 +1,149 @@
+{
+  "verified": "2026-12-10",
+  "source": "World Athletics ratified records",
+  "events": {
+    "100m": {
+      "label": "100m",
+      "men": {
+        "time": "9.58",
+        "meta": "Usain Bolt (JAM), 2009"
+      },
+      "women": {
+        "time": "10.49",
+        "meta": "Florence Griffith-Joyner (USA), 1988"
+      }
+    },
+    "200m": {
+      "label": "200m",
+      "men": {
+        "time": "19.19",
+        "meta": "Usain Bolt (JAM), 2009"
+      },
+      "women": {
+        "time": "21.34",
+        "meta": "Florence Griffith-Joyner (USA), 1988"
+      }
+    },
+    "400m": {
+      "label": "400m",
+      "men": {
+        "time": "43.03",
+        "meta": "Wayde van Niekerk (RSA), 2016"
+      },
+      "women": {
+        "time": "47.60",
+        "meta": "Marita Koch (GDR), 1985"
+      }
+    },
+    "800m": {
+      "label": "800m",
+      "men": {
+        "time": "1:40.91",
+        "meta": "David Rudisha (KEN), 2012"
+      },
+      "women": {
+        "time": "1:53.28",
+        "meta": "Jarmila Kratochvílová (TCH), 1983"
+      }
+    },
+    "1500m": {
+      "label": "1500m",
+      "men": {
+        "time": "3:26.00",
+        "meta": "Hicham El Guerrouj (MAR), 1998"
+      },
+      "women": {
+        "time": "3:48.68",
+        "meta": "Faith Kipyegon (KEN), 2025"
+      }
+    },
+    "mile": {
+      "label": "mile",
+      "men": {
+        "time": "3:42.66",
+        "meta": "Josh Kerr (GBR), 2026"
+      },
+      "women": {
+        "time": "4:07.64",
+        "meta": "Faith Kipyegon (KEN), 2023"
+      }
+    },
+    "5000m": {
+      "label": "5000m",
+      "men": {
+        "time": "12:35.36",
+        "meta": "Joshua Cheptegei (UGA), 2020"
+      },
+      "women": {
+        "time": "13:58.06",
+        "meta": "Beatrice Chebet (KEN), 2025"
+      }
+    },
+    "10000m": {
+      "label": "10,000m",
+      "men": {
+        "time": "26:11.00",
+        "meta": "Joshua Cheptegei (UGA), 2020"
+      },
+      "women": {
+        "time": "28:54.14",
+        "meta": "Beatrice Chebet (KEN), 2024"
+      }
+    },
+    "hurdles_short": {
+      "label": "110m / 100m hurdles",
+      "men": {
+        "time": "12.75",
+        "meta": "Ja'Kobe Tharp (USA), 110mH, 2026"
+      },
+      "women": {
+        "time": "12.09",
+        "meta": "Masai Russell (USA), 100mH, 2026"
+      }
+    },
+    "hurdles_400m": {
+      "label": "400m hurdles",
+      "men": {
+        "time": "45.80",
+        "meta": "Alison dos Santos (BRA), 2026"
+      },
+      "women": {
+        "time": "50.37",
+        "meta": "Sydney McLaughlin-Levrone (USA), 2024"
+      }
+    },
+    "marathon": {
+      "label": "marathon",
+      "men": {
+        "time": "1:59:30",
+        "meta": "Sabastian Sawe (KEN), 2026"
+      },
+      "women": {
+        "time": "2:09:56",
+        "meta": "Ruth Chepng'etich (KEN), 2024"
+      }
+    },
+    "long_jump": {
+      "label": "long jump",
+      "men": {
+        "time": "8.95m",
+        "meta": "Mike Powell (USA), 1991"
+      },
+      "women": {
+        "time": "7.52m",
+        "meta": "Galina Chistyakova (URS), 1988"
+      }
+    },
+    "high_jump": {
+      "label": "high jump",
+      "men": {
+        "time": "2.45m",
+        "meta": "Javier Sotomayor (CUB), 1993"
+      },
+      "women": {
+        "time": "2.10m",
+        "meta": "Yaroslava Mahuchikh (UKR), 2024"
+      }
+    }
+  }
+}
