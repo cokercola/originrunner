@@ -1,0 +1,23 @@
+{
+  "_note": "Shop Local spotlight on the homepage. Newest first; the homepage shows items[0]. Only use details from the store's own website.",
+  "items": [
+    {
+      "start": "2026-12-11",
+      "name": "Naturally Outdoors",
+      "url": "https://www.naturallyoutdoors.com/",
+      "site_label": "naturallyoutdoors.com",
+      "image": "https://www.naturallyoutdoors.com/cdn/shop/files/NOD_Social_Sharing.png",
+      "image_alt": "Naturally Outdoors Outfitters logo over a photo of two backpackers on a rocky trail",
+      "kind": "Outdoor gear, footwear & paddling",
+      "description": "An outdoor adventure shop for backpacking gear, paddling, performance running and hiking footwear, and travel essentials. They give 1% of every sale to the Parkworks Fund, which supports trails, parks and greenspaces in the Pee Dee.",
+      "address": "2519 W Palmetto St, Florence, SC 29501",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=2519+W+Palmetto+St+Florence+SC+29501",
+      "hours": "Mon-Fri 9-6 · Sat 9-5 · Sun closed",
+      "phone": "(843) 665-1551",
+      "social": [
+        { "label": "Instagram", "url": "https://instagram.com/natoutdoors" },
+        { "label": "Facebook", "url": "https://facebook.com/naturallyoutdoors" }
+      ]
+    }
+  ]
+}

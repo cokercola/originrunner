@@ -112,8 +112,11 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="home">
 
 <header class="site-header">
   <a href="/" class="brand">
@@ -136,195 +139,186 @@
 
 <main>
 
-<section class="world-record" aria-labelledby="world-record-label">
-  <div class="world-record-inner">
-    <div class="world-record-header">
-      <label for="distance-select" id="world-record-label" class="world-record-label">World record lookup</label>
-      <select class="world-record-select" id="distance-select" name="distance" aria-label="Select an event">
-        <option value="100m">100m</option>
-        <option value="200m">200m</option>
-        <option value="400m">400m</option>
-        <option value="800m">800m</option>
-        <option value="1500m">1500m</option>
-        <option value="mile" selected>Mile</option>
-        <option value="5000m">5000m</option>
-        <option value="10000m">10,000m</option>
-        <option value="hurdles_short">110m / 100m hurdles</option>
-        <option value="hurdles_400m">400m hurdles</option>
-        <option value="marathon">Marathon</option>
-        <option value="long_jump">Long jump</option>
-        <option value="high_jump">High jump</option>
-      </select>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-inner">
+    <div class="home-hero-copy">
+      <p class="home-kicker">Honest · Local · Mile by mile</p>
+      <h1 id="home-title">By runners,<br>for runners</h1>
+      <p class="home-hero-sub">Honest reviews, training plans, and stories from people who actually log the miles.</p>
+      <div class="home-hero-actions">
+        <a href="/training-plans.html" class="btn-primary">Get a free training plan</a>
+        <a href="/weekly.html" class="btn-ghost">This week's roundup</a>
+      </div>
     </div>
-    <div class="world-record-cards">
-      <dl class="record-card men">
-        <dt class="label" id="men-label">Men's mile world record</dt>
-        <dd class="time" id="men-time">3:42.66</dd>
-        <dd class="meta" id="men-meta">Josh Kerr (GBR), 2026</dd>
+
+    <div class="home-records" aria-labelledby="world-record-label">
+      <div class="world-record-header">
+        <label for="distance-select" id="world-record-label" class="world-record-label">World record lookup</label>
+        <select class="world-record-select" id="distance-select" name="distance" aria-label="Select an event">
+          <option value="100m">100m</option>
+          <option value="200m">200m</option>
+          <option value="400m">400m</option>
+          <option value="800m">800m</option>
+          <option value="1500m">1500m</option>
+          <option value="mile" selected>Mile</option>
+          <option value="5000m">5000m</option>
+          <option value="10000m">10,000m</option>
+          <option value="hurdles_short">110m / 100m hurdles</option>
+          <option value="hurdles_400m">400m hurdles</option>
+          <option value="marathon">Marathon</option>
+          <option value="long_jump">Long jump</option>
+          <option value="high_jump">High jump</option>
+        </select>
+      </div>
+      <div class="world-record-cards">
+        <dl class="record-card men">
+          <dt class="label" id="men-label">Men's mile world record</dt>
+          <dd class="time" id="men-time">3:42.66</dd>
+          <dd class="meta" id="men-meta">Josh Kerr (GBR), 2026</dd>
+        </dl>
+        <dl class="record-card women">
+          <dt class="label" id="women-label">Women's mile world record</dt>
+          <dd class="time" id="women-time">4:07.64</dd>
+          <dd class="meta" id="women-meta">Faith Kipyegon (KEN), 2023</dd>
+        </dl>
+      </div>
+      <p class="world-record-note" id="records-verified"></p>
+    </div>
+  </div>
+
+  <!-- Route-line divider (replaces the old zigzag) -->
+  <div class="home-route">
+    <svg viewBox="0 0 1200 140" role="img" aria-label="Route line from start to finish with mile markers">
+      <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+        <line x1="0" y1="20" x2="1200" y2="20"/><line x1="0" y1="58" x2="1200" y2="58"/><line x1="0" y1="96" x2="1200" y2="96"/>
+        <line x1="154" y1="0" x2="154" y2="140"/><line x1="512" y1="0" x2="512" y2="140"/><line x1="726" y1="0" x2="726" y2="140"/><line x1="1020" y1="0" x2="1020" y2="140"/>
+      </g>
+      <path class="route-glow" d="M24 96 L64 95 L98 97 L132 94 L150 92 L154 76 L157 60 L190 59 L226 57 L260 58 L282 64 L300 70 L340 72 L362 56 L382 42 L410 35 L440 32 L472 34 L500 36 L512 56 L520 80 L560 83 L600 84 L640 82 L652 96 L662 110 L690 111 L720 112 L726 96 L730 80 L756 78 L780 76 L800 62 L820 50 L860 47 L900 46 L916 54 L930 62 L966 64 L1000 66 L1020 77 L1040 88 L1070 89 L1100 90 L1140 88 L1176 86"/>
+      <path class="route-line" d="M24 96 L64 95 L98 97 L132 94 L150 92 L154 76 L157 60 L190 59 L226 57 L260 58 L282 64 L300 70 L340 72 L362 56 L382 42 L410 35 L440 32 L472 34 L500 36 L512 56 L520 80 L560 83 L600 84 L640 82 L652 96 L662 110 L690 111 L720 112 L726 96 L730 80 L756 78 L780 76 L800 62 L820 50 L860 47 L900 46 L916 54 L930 62 L966 64 L1000 66 L1020 77 L1040 88 L1070 89 L1100 90 L1140 88 L1176 86"/>
+      <g class="route-marks" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+        <circle cx="260" cy="58" r="11" fill="#FFFFFF"/><text x="260" y="62" fill="#0E1A33">1</text>
+        <circle cx="500" cy="36" r="11" fill="#FFFFFF"/><text x="500" y="40" fill="#0E1A33">2</text>
+        <circle cx="720" cy="112" r="11" fill="#FFFFFF"/><text x="720" y="116" fill="#0E1A33">3</text>
+        <circle cx="900" cy="46" r="11" fill="#FFFFFF"/><text x="900" y="50" fill="#0E1A33">4</text>
+        <circle cx="1100" cy="90" r="11" fill="#FFFFFF"/><text x="1100" y="94" fill="#0E1A33">5</text>
+        <circle cx="24" cy="96" r="8" fill="#3DDC84" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="24" y="124" fill="#AEB8CC" font-size="10" letter-spacing="1.5">START</text>
+        <circle cx="1176" cy="86" r="8" fill="#0E1A33" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="1168" y="114" fill="#AEB8CC" font-size="10" letter-spacing="1.5">FINISH</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="home-grid">
+
+  <!-- Shop Local: content comes from data/spotlight.json -->
+  <article id="shop-local" class="home-card home-card-dark span-8" aria-labelledby="spot-name">
+    <div class="spot-photo">
+      <img id="spot-image" src="https://www.naturallyoutdoors.com/cdn/shop/files/NOD_Social_Sharing.png" alt="Naturally Outdoors Outfitters logo over a photo of two backpackers on a rocky trail" loading="lazy" decoding="async">
+    </div>
+    <div class="spot-body">
+      <div class="spot-tags">
+        <span class="spot-badge">Shop local</span>
+        <span class="spot-week" id="spot-week">Store of the week</span>
+      </div>
+      <h2 id="spot-name">Naturally Outdoors</h2>
+      <p class="spot-kind" id="spot-kind">Outdoor gear, footwear &amp; paddling</p>
+      <p class="spot-desc" id="spot-desc">An outdoor adventure shop for backpacking gear, paddling, performance running and hiking footwear, and travel essentials.</p>
+      <dl class="spot-facts" id="spot-facts">
+        <div><dt>Address</dt><dd>2519 W Palmetto St, Florence, SC 29501</dd></div>
+        <div><dt>Hours</dt><dd>Mon-Fri 9-6 · Sat 9-5 · Sun closed</dd></div>
       </dl>
-      <dl class="record-card women">
-        <dt class="label" id="women-label">Women's mile world record</dt>
-        <dd class="time" id="women-time">4:07.64</dd>
-        <dd class="meta" id="women-meta">Faith Kipyegon (KEN), 2023</dd>
-      </dl>
-    </div>
-    <p class="world-record-note" id="records-verified"></p>
-  </div>
-</section>
-
-<section class="hero">
-  <h1>By runners, for runners</h1>
-  <p>Honest reviews, training plans, and stories from people who actually log the miles</p>
-</section>
-
-<svg class="zigzag" viewBox="0 0 1100 40" preserveAspectRatio="none">
-  <polyline points="0,28 55,10 110,30 165,6 220,26 275,14 330,32 385,8 440,24 495,12 550,30 605,10 660,26 715,14 770,32 825,8 880,24 935,12 990,30 1045,10 1100,26"
-    fill="none" stroke="#E8622C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-</svg>
-
-<section id="run-news" class="section plain">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">Latest headlines</p>
-      <h2>Running news</h2>
-    </div>
-  </div>
-
-  <div id="news-list">
-    <p style="font-size:13px; color:var(--text-muted);">Loading latest headlines&hellip;</p>
-  </div>
-  <div class="week-strip">
-    <a href="/weekly.html" class="week-card" id="roundup-card">
-      <span class="week-eyebrow">The Weekly Mile</span>
-      <strong id="roundup-title">This week's running roundup</strong>
-      <span id="roundup-blurb">News, records and results in five minutes, every Monday.</span>
-    </a>
-    <div class="week-card">
-      <span class="week-eyebrow">Coming up in South Carolina</span>
-      <ul class="week-races" id="home-races"><li>Loading races&hellip;</li></ul>
-      <a href="/races.html" class="view-all">full SC race calendar &rarr;</a>
-    </div>
-  </div>
-</section>
-
-
-<section id="run-life" class="section alt">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">Life outside the splits</p>
-      <h2>The Long Run</h2>
-    </div>
-    <a href="/the-long-run.html" class="view-all">view all &rarr;</a>
-  </div>
-  <div class="card-grid">
-    <div id="longrun-list" style="display:contents"></div>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">👟</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#E8622C22; color:#E8622C;">gear</span>
-        <h3>Do you actually need trail shoes?</h3>
-        <p>When road shoes are fine off-pavement</p>
+      <div class="spot-links">
+        <a id="spot-link" href="https://www.naturallyoutdoors.com/" target="_blank" rel="noopener">Visit naturallyoutdoors.com &rarr;</a>
+        <span class="spot-source">Details from the store's website</span>
       </div>
-    </a>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">🏁</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#E8622C22; color:#E8622C;">beginner</span>
-        <h3>Tips for your first 5k</h3>
-        <p>What to expect and how to not go out too fast</p>
-      </div>
-    </a>
-  </div>
-</section>
+    </div>
+  </article>
 
-<section id="product-test" class="section plain">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">Tested by us</p>
-      <h2>Reviews</h2>
+  <article class="home-card span-4" aria-labelledby="races-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">Coming up in South Carolina</p><h2 id="races-title">Race calendar</h2></div>
     </div>
-    <a href="/reviews.html" class="view-all">view all &rarr;</a>
-  </div>
-  <div class="card-grid">
-    <div id="reviews-list" style="display:contents"></div>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">🎽</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#5A9BFF22; color:#5A9BFF;">apparel</span>
-        <h3>Best hydration vests for ultras</h3>
-        <p>Four packs, 100 miles each</p>
-      </div>
-    </a>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">💧</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#5A9BFF22; color:#5A9BFF;">gels</span>
-        <h3>Gel taste test: 12 brands ranked</h3>
-        <p>What actually sits well mid-race</p>
-      </div>
-    </a>
-  </div>
-</section>
+    <ul class="home-races" id="home-races"><li>Loading races&hellip;</li></ul>
+    <a href="/races.html" class="home-more">Full SC race calendar &rarr;</a>
+  </article>
 
-<section id="food-plans" class="section alt">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">From the kitchen</p>
-      <h2>Food &amp; fueling</h2>
+  <article id="run-news" class="home-card span-8" aria-labelledby="news-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">Latest headlines</p><h2 id="news-title">Running news</h2></div>
+      <a href="/news.html" class="home-more">All news &rarr;</a>
     </div>
-    <a href="/food.html" class="view-all">view all &rarr;</a>
-  </div>
-  <div class="card-grid">
-    <div id="recipes-list" style="display:contents"></div>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">🍚</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#E8622C22; color:#E8622C;">fueling</span>
-        <h3>Homemade rice cakes for long runs</h3>
-        <p>Cheaper and tastier than store gels</p>
+    <div id="news-list">
+      <p class="home-muted">Loading latest headlines&hellip;</p>
+    </div>
+  </article>
+
+  <a href="/weekly.html" class="home-card home-card-warm span-4" id="roundup-card">
+    <p class="home-eyebrow">Every Monday</p>
+    <h2>The Weekly Mile</h2>
+    <strong id="roundup-title">This week's running roundup</strong>
+    <span id="roundup-blurb">News, records and results in five minutes, every Monday.</span>
+    <ul class="weekly-points">
+      <li>The week's running news, linked to the source</li>
+      <li>New records and big results</li>
+      <li>South Carolina races coming up</li>
+    </ul>
+    <span class="home-more">Read the roundup &rarr;</span>
+  </a>
+
+  <article id="run-life" class="home-card span-4" aria-labelledby="longrun-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">Life outside the splits</p><h2 id="longrun-title">The Long Run</h2></div>
+      <a href="/the-long-run.html" class="home-more">All &rarr;</a>
+    </div>
+    <div class="home-items" id="longrun-list"></div>
+  </article>
+
+  <article id="product-test" class="home-card span-4" aria-labelledby="reviews-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">Tested by us</p><h2 id="reviews-title">Reviews</h2></div>
+      <a href="/reviews.html" class="home-more">All &rarr;</a>
+    </div>
+    <div class="home-items" id="reviews-list"></div>
+  </article>
+
+  <article id="food-plans" class="home-card span-4" aria-labelledby="food-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">From the kitchen</p><h2 id="food-title">Food &amp; fueling</h2></div>
+      <a href="/food.html" class="home-more">All &rarr;</a>
+    </div>
+    <div class="home-items" id="recipes-list"></div>
+  </article>
+
+  <article id="training-plans" class="home-card span-12" aria-labelledby="plans-title">
+    <div class="home-card-head">
+      <div><p class="home-eyebrow">Free plans &amp; tools</p><h2 id="plans-title">Training plans</h2></div>
+      <a href="/training-plans.html" class="home-more">All plans &rarr;</a>
+    </div>
+    <div class="home-plans">
+      <div class="home-plan">
+        <span class="home-tag">5K &middot; beginner</span>
+        <h3>Couch to 5K training plan</h3>
+        <p>9 weeks · walk-run to your first 5K</p>
+        <a href="/assets/couch-to-5k-training-plan.pdf" class="home-more">Download PDF &rarr;</a>
       </div>
-    </a>
-    <a href="#" class="card on-tint hidden-until-live">
-      <div class="card-image">🥣</div>
-      <div class="card-body">
-        <span class="card-tag" style="background:#E8622C22; color:#E8622C;">breakfast</span>
-        <h3>Race-morning breakfast, tested</h3>
-        <p>What to eat 2-3 hours before the gun</p>
+      <div class="home-plan">
+        <span class="home-tag">5K &middot; intermediate</span>
+        <h3>Intermediate 5K training plan</h3>
+        <p>8 weeks · structured speed work</p>
+        <a href="/assets/intermediate-5k-training-plan.pdf" class="home-more">Download PDF &rarr;</a>
       </div>
-    </a>
-  </div>
-</section>
+      <div class="home-plan home-plan-dark">
+        <span class="home-tag">Tool</span>
+        <h3>Race Fueling Calculator</h3>
+        <p>Carbs, fluid &amp; sodium by finish time</p>
+        <a href="/tools/race-fueling-calculator.html" class="home-more">Open calculator &rarr;</a>
+      </div>
+    </div>
+  </article>
 
-<section id="training-plans" class="section plain">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">Free plans</p>
-      <h2>Training plans</h2>
-    </div>
-  </div>
-  <div class="plans-row">
-    <div class="plan-card">
-      <span class="card-tag" style="background:#5A9BFF22; color:#5A9BFF;">5K &middot; beginner</span>
-      <h3>Couch to 5K training plan</h3>
-      <p class="weeks">9 weeks · walk-run to your first 5K</p>
-      <a href="/assets/couch-to-5k-training-plan.pdf" class="plan-download">Download PDF</a>
-    </div>
-    <div class="plan-card">
-      <span class="card-tag" style="background:#E8622C22; color:#E8622C;">5K &middot; intermediate</span>
-      <h3>Intermediate 5K training plan</h3>
-      <p class="weeks">8 weeks · structured speed work</p>
-      <a href="/assets/intermediate-5k-training-plan.pdf" class="plan-download">Download PDF</a>
-    </div>
-    <div class="plan-card">
-      <span class="card-tag" style="background:#5A9BFF22; color:#5A9BFF;">tool</span>
-      <h3>Race Fueling Calculator</h3>
-      <p class="weeks">Carbs, fluid & sodium by finish time</p>
-      <a href="/tools/race-fueling-calculator.html" class="plan-download">Open calculator</a>
-    </div>
-
-  </div>
-</section>
-
+</div>
 </main>
 
 <footer class="site-footer">
@@ -373,19 +367,59 @@
 
   function escapeHtml(str) {
     var div = document.createElement("div");
-    div.textContent = str;
+    div.textContent = str == null ? "" : String(str);
     return div.innerHTML;
   }
+
+  // Shop Local spotlight: the newest item in data/spotlight.json.
+  // The HTML above is a fallback that shows before the file loads.
+  fetch("data/spotlight.json", { cache: "no-cache" })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var s = (data.items || [])[0];
+      if (!s) return;
+      var img = document.getElementById("spot-image");
+      if (s.image) { img.src = s.image; img.alt = s.image_alt || s.name; }
+      document.getElementById("spot-name").textContent = s.name;
+      document.getElementById("spot-kind").textContent = s.kind || "";
+      document.getElementById("spot-desc").textContent = s.description || "";
+      if (s.start) {
+        var st = new Date(s.start + "T12:00:00");
+        document.getElementById("spot-week").textContent = "Store of the week · since " +
+          st.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      }
+      // Only show the facts the store's site actually lists.
+      var facts = [];
+      if (s.address) {
+        var addr = escapeHtml(s.address);
+        if (s.map_url) addr = '<a href="' + escapeHtml(s.map_url) + '" target="_blank" rel="noopener">' + addr + '</a>';
+        facts.push(["Address", addr]);
+      }
+      if (s.hours) facts.push(["Hours", escapeHtml(s.hours)]);
+      if (s.phone) facts.push(["Phone", '<a href="tel:' + escapeHtml(s.phone.replace(/[^0-9+]/g, "")) + '">' + escapeHtml(s.phone) + '</a>']);
+      if (s.social && s.social.length) {
+        facts.push(["Follow", s.social.map(function (x) {
+          return '<a href="' + escapeHtml(x.url) + '" target="_blank" rel="noopener">' + escapeHtml(x.label) + '</a>';
+        }).join(" · ")]);
+      }
+      document.getElementById("spot-facts").innerHTML = facts.map(function (f) {
+        return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>';
+      }).join("");
+      var link = document.getElementById("spot-link");
+      link.href = s.url;
+      link.textContent = "Visit " + (s.site_label || s.name) + " →";
+    })
+    .catch(function () {});
 
   fetch("data/news.json", { cache: "no-cache" })
     .then(function (res) { return res.json(); })
     .then(function (data) {
       var list = document.getElementById("news-list");
       if (!data.items || data.items.length === 0) {
-        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No headlines available right now. Check back soon.</p>';
+        list.innerHTML = '<p class="home-muted">No headlines available right now. Check back soon.</p>';
         return;
       }
-      list.innerHTML = data.items.slice(0, 4).map(function (item) {
+      list.innerHTML = data.items.slice(0, 3).map(function (item) {
         var thumb = item.image
           ? '<img src="' + item.image + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
           : '';
@@ -406,9 +440,10 @@
     })
     .catch(function () {
       var list = document.getElementById("news-list");
-      list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Couldn\'t load the latest headlines. Check back soon.</p>';
+      list.innerHTML = '<p class="home-muted">Couldn\'t load the latest headlines. Check back soon.</p>';
     });
 
+  // Newest two items from a data file, as compact rows inside a card.
   function renderTopTwo(jsonPath, containerId) {
     fetch(jsonPath, { cache: "no-cache" })
       .then(function (res) { return res.json(); })
@@ -419,14 +454,17 @@
           return new Date(b.date) - new Date(a.date);
         });
         container.innerHTML = sorted.slice(0, 2).map(function (item) {
+          var thumb = item.image
+            ? '<span class="home-item-thumb"><img src="' + item.image + '" alt="" loading="lazy" decoding="async"></span>'
+            : '';
           return (
-            '<a href="' + item.url + '" class="card on-tint">' +
-              '<div class="card-image"><img src="' + item.image + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async"></div>' +
-              '<div class="card-body">' +
-                '<span class="card-tag" style="background:' + item.tag_color + '22; color:' + item.tag_color + ';">' + escapeHtml(item.tag) + '</span>' +
-                '<h3>' + item.title + '</h3>' +
-                '<p>' + item.blurb + '</p>' +
-              '</div>' +
+            '<a href="' + item.url + '" class="home-item">' +
+              thumb +
+              '<span class="home-item-body">' +
+                '<span class="home-tag">' + escapeHtml(item.tag) + '</span>' +
+                '<span class="home-item-title">' + item.title + '</span>' +
+                '<span class="home-item-blurb">' + item.blurb + '</span>' +
+              '</span>' +
             '</a>'
           );
         }).join('');
@@ -436,6 +474,7 @@
 
   renderTopTwo("data/articles.json", "longrun-list");
   renderTopTwo("data/reviews.json", "reviews-list");
+  renderTopTwo("data/recipes.json", "recipes-list");
 
   fetch("data/roundups.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
@@ -458,22 +497,22 @@
       el.innerHTML = list.map(function (r) {
         var dt = new Date(r.date + "T12:00:00");
         var wk = function (x) { return x.toLocaleDateString("en-US", { weekday: "short" }); };
-        var mo = function (x) { return x.toLocaleDateString("en-US", { month: "short" }); };
-        var day = wk(dt) + ", " + mo(dt) + " " + dt.getDate();
+        var mo = dt.toLocaleDateString("en-US", { month: "short" });
+        var when = wk(dt);
         if (r.end_date) {
-          // Multi-day race weekend, e.g. "Fri-Sat, Dec 11-12"
-          var end = new Date(r.end_date + "T12:00:00");
-          day = wk(dt) + "-" + wk(end) + ", " + mo(dt) + " " + dt.getDate() + "-" +
-            (end.getMonth() === dt.getMonth() ? "" : mo(end) + " ") + end.getDate();
+          // Multi-day race weekend, e.g. "Fri-Sat"
+          when = wk(dt) + "-" + wk(new Date(r.end_date + "T12:00:00"));
         }
-        return '<li><span class="wr-date">' + day + '</span> <a href="' + r.url + '" target="_blank" rel="noopener">' +
-          escapeHtml(r.name) + '</a> <span class="wr-city">' + escapeHtml(r.city) + '</span></li>';
+        return '<li>' +
+          '<span class="race-chip-date"><span class="m">' + mo + '</span><span class="d">' + dt.getDate() + '</span></span>' +
+          '<span><a href="' + r.url + '" target="_blank" rel="noopener">' + escapeHtml(r.name) + '</a>' +
+          '<span class="race-sub">' + escapeHtml(r.city) + ' · ' + when + '</span></span>' +
+        '</li>';
       }).join("");
     })
     .catch(function () {
       document.getElementById("home-races").innerHTML = '<li><a href="/races.html">See the SC race calendar</a></li>';
     });
-  renderTopTwo("data/recipes.json", "recipes-list");
 </script>
 
 </body>

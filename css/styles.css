@@ -1,12 +1,14 @@
 /* OriginRunner — main stylesheet */
 
 :root {
-  --navy: #0B1F3A;
-  --navy-light: #13294F;
+  --navy: #0E1A33;        /* Night Run palette (Dec 2026 refresh) */
+  --navy-light: #16264A;
   --blue: #5A9BFF;
-  --orange: #E8622C;
+  --orange: #F26A1F;
+  --orange-text: #C2410C; /* orange for small text on light backgrounds (passes contrast) */
+  --cream: #F5F3EE;
   --body-bg: #FFFFFF;
-  --section-alt: #F5F6F8;
+  --section-alt: #F5F3EE;
   --text: #1A1F29;
   --text-muted: #6B7280;
   --border: #E5E7EB;
@@ -740,3 +742,171 @@ a.week-card:hover strong { color: var(--orange); }
 .recipe-facts span.to-cook { background: #E8622C1f; color: #c44f1f; }
 .race-date.range { flex-basis: 64px; }
 .race-date.range .day { font-size: 17px; padding: 2px 0; }
+
+/* =====================================================================
+   Homepage refresh (Dec 2026): navy hero, route-line divider, card grid.
+   Everything is scoped to body.home or home-* classes, so other pages
+   only pick up the palette change in :root.
+   ===================================================================== */
+body.home { background: var(--cream); font-family: Inter, Arial, Helvetica, sans-serif; }
+.home h1, .home h2 { font-family: "Barlow Condensed", Arial, sans-serif; }
+
+/* Hero */
+.home-hero { background: var(--navy); padding: 48px 32px 0; overflow: hidden; }
+.home-hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between;
+}
+.home-hero-copy { flex: 999 1 480px; min-width: 0; }
+.home-kicker { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+.home-hero h1 { margin: 0 0 16px; font-size: 76px; font-weight: 700; line-height: 0.95; color: #fff; }
+.home-hero-sub { margin: 0; font-size: 18px; line-height: 1.5; color: #C7CFDE; max-width: 520px; }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.btn-primary, .btn-ghost {
+  display: inline-block; font-size: 15px; font-weight: 700; padding: 13px 22px;
+  border-radius: 999px; text-decoration: none;
+}
+.btn-primary { background: var(--orange); color: var(--navy); }
+.btn-primary:hover { background: #FF7E36; }
+.btn-ghost { border: 1.5px solid #4A5A7A; color: #fff; }
+.btn-ghost:hover { border-color: #fff; }
+
+/* World record lookup, restyled as a card inside the hero */
+.home-records {
+  flex: 1 1 340px; max-width: 420px;
+  background: var(--navy-light); border: 1px solid #2A3B62; border-radius: 18px; padding: 22px;
+}
+.home-records .world-record-header { justify-content: space-between; }
+.home-records .world-record-label { color: #AEB8CC; letter-spacing: 1.5px; font-weight: 600; }
+.home-records .world-record-select {
+  background: var(--navy); color: #fff; border: 1px solid #3A4C74; border-radius: 8px;
+  padding: 7px 10px; min-width: 0; font: inherit; font-size: 14px;
+}
+.home-records .world-record-cards { gap: 10px; }
+.home-records .record-card { background: var(--navy); border-radius: 12px; padding: 14px; }
+.home-records .record-card dt.label { color: #AEB8CC; font-size: 10.5px; letter-spacing: 1px; }
+.home-records .record-card dd.time { font-family: "Barlow Condensed", Arial, sans-serif; font-size: 34px; font-weight: 700; }
+.home-records .record-card.men dd.time { color: #fff; }
+.home-records .record-card.women dd.time { color: var(--orange); }
+.home-records .record-card dd.meta { color: #C7CFDE; }
+.home-records .world-record-note { text-align: left; color: #8D99B2; }
+
+/* Route-line divider */
+.home-route { max-width: 1200px; margin: 28px auto 0; }
+.home-route svg { display: block; width: 100%; height: auto; }
+.home-route .route-glow, .home-route .route-line {
+  fill: none; stroke: var(--orange); stroke-linecap: round; stroke-linejoin: round;
+}
+.home-route .route-glow { stroke-width: 12; stroke-opacity: 0.25; }
+.home-route .route-line { stroke-width: 4; }
+
+/* Card grid */
+.home-grid {
+  max-width: 1200px; margin: 0 auto; padding: 40px 32px 56px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+}
+.span-4 { grid-column: span 4; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+.home-card {
+  background: #fff; border: 1px solid #E4E0D6; border-radius: 20px; padding: 24px;
+  display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  color: var(--text); text-decoration: none;
+}
+.home-card h2 { margin: 2px 0 0; font-size: 30px; font-weight: 700; line-height: 1.05; color: var(--text); }
+.home-card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.home-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange-text); }
+.home-more { font-size: 14px; font-weight: 600; color: var(--orange-text); text-decoration: none; white-space: nowrap; }
+.home-more:hover { color: #9A3412; }
+.home-muted { font-size: 13px; color: var(--text-muted); margin: 0; }
+.home-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1E5AA8; }
+
+/* Shop Local spotlight */
+.home-card-dark { background: var(--navy); border-color: var(--navy); color: #fff; flex-direction: row; flex-wrap: wrap; gap: 24px; }
+.spot-photo { flex: 1 1 260px; min-height: 240px; border-radius: 14px; overflow: hidden; background: #1C2D54; }
+.spot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-body { flex: 1.2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.spot-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spot-badge {
+  background: var(--orange); color: var(--navy); font-size: 11px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+}
+.spot-week { font-size: 12px; color: #AEB8CC; }
+.home-card-dark h2 { color: #fff; font-size: 40px; margin: 0; }
+.spot-kind { margin: 0; font-size: 14px; color: #C7CFDE; }
+.spot-desc { margin: 0; font-size: 15px; line-height: 1.55; color: #E6EAF2; }
+.spot-facts { margin: 4px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.spot-facts div { display: flex; gap: 12px; }
+.spot-facts dt { width: 64px; flex: none; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #AEB8CC; padding-top: 2px; }
+.spot-facts dd { margin: 0; }
+.spot-facts a { color: #fff; }
+.spot-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.spot-links a { color: var(--orange); font-size: 14px; font-weight: 600; text-decoration: none; }
+.spot-links a:hover { color: #FF8A4C; }
+.spot-source { font-size: 11px; color: #8D99B2; }
+
+/* Race list */
+.home-races { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.home-races li { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+.home-races a { color: var(--text); font-weight: 600; text-decoration: none; }
+.home-races a:hover { color: var(--orange-text); }
+.race-chip-date {
+  width: 48px; flex: none; text-align: center; background: #FFF1E8; border-radius: 10px; padding: 5px 0;
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.race-chip-date .m { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--orange-text); }
+.race-chip-date .d { font-family: "Barlow Condensed", Arial, sans-serif; font-size: 22px; font-weight: 700; }
+.race-sub { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.home-card .home-more:last-child { margin-top: auto; }
+
+/* News inside its card */
+.home-card .news-item { padding: 14px 0; border-bottom: 0; border-top: 1px solid #EEEBE3; }
+.home-card .news-item:first-child { border-top: 0; padding-top: 0; }
+
+/* Weekly Mile */
+.home-card-warm { background: #FFF1E8; border-color: #F6D2BA; gap: 10px; }
+.home-card-warm h2 { font-size: 34px; }
+.home-card-warm strong { font-size: 17px; color: var(--navy); }
+.home-card-warm span { font-size: 14px; line-height: 1.5; color: #3A4352; }
+.home-card-warm .home-more { margin-top: auto; color: var(--orange-text); }
+.weekly-points { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.weekly-points li { font-size: 14px; color: #3A4352; padding-left: 20px; position: relative; }
+.weekly-points li::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.home-card-warm:hover strong { color: var(--orange-text); }
+
+/* Two-item lists (Long Run, Reviews, Food) */
+.home-items { display: flex; flex-direction: column; gap: 12px; }
+.home-item {
+  display: flex; gap: 14px; align-items: center; background: var(--cream); border-radius: 14px; padding: 12px;
+  text-decoration: none; color: var(--text); transition: transform 0.15s ease;
+}
+.home-item:hover { transform: translateY(-2px); }
+.home-item-thumb { width: 76px; height: 76px; flex: none; border-radius: 10px; overflow: hidden; background: #E9E5DA; }
+.home-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-item-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.home-item-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.home-item-blurb { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+
+/* Training plans */
+.home-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-plan { background: var(--cream); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.home-plan h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.home-plan p { margin: 0; font-size: 13px; color: var(--text-muted); }
+.home-plan .home-more { margin-top: 8px; }
+.home-plan-dark { background: var(--navy); color: #fff; }
+.home-plan-dark p { color: #C7CFDE; }
+.home-plan-dark .home-tag, .home-plan-dark .home-more { color: var(--orange); }
+
+@media (max-width: 900px) {
+  .span-4, .span-8, .span-12 { grid-column: 1 / -1; }
+  .home-plans { grid-template-columns: 1fr; }
+  .home-hero h1 { font-size: 56px; }
+  .home-records { max-width: none; }
+}
+@media (max-width: 700px) {
+  .home-hero { padding: 32px 16px 0; }
+  .home-grid { padding: 24px 16px 40px; gap: 16px; }
+  .home-card { padding: 18px; }
+  .spot-photo { min-height: 0; aspect-ratio: 16 / 9; flex-basis: 100%; }
+  .home-route .route-marks text { font-size: 14px; }
+}
