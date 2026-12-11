@@ -49,8 +49,8 @@ KINDS = {
 }
 
 AI_NOTE = {
-    "recipe": "This recipe was written with AI assistance and hasn't been cooked in my kitchen yet, so treat "
-              "the times and nutrition as estimates. If you make it, <a href=\"/contact.html\">tell me how it went</a>.",
+    "recipe": "<strong>On the to-cook list:</strong> I haven't made this one yet, so treat the times and nutrition "
+              "as estimates. Written with AI help. If you make it first, <a href=\"/contact.html\">tell me how it went</a>.",
     "article": "Written with AI assistance for OriginRunner. General information only, not medical or coaching "
                "advice. Spot something off? <a href=\"/contact.html\">Let me know</a>.",
     "roundup": "Compiled with AI assistance from the sources linked above. Always check race details on the "
@@ -152,7 +152,7 @@ def build(spec):
     og_image = SITE + f"assets/{image_stem}-og.jpg"
     hero_img = (f'<img fetchpriority="high" src="/assets/{image_stem}.webp" alt="{attr(spec.get("image_alt", title))}" '
                 f'style="width:100%; border-radius:14px; margin:20px 0;">')
-    author = {"@type": "Person", "name": "Michael"} if kind == "recipe" else {"@type": "Organization", "name": "OriginRunner"}
+    author = {"@type": "Organization", "name": "OriginRunner"}
     publisher = {"@type": "Organization", "name": "OriginRunner",
                  "logo": {"@type": "ImageObject", "url": SITE + "assets/logo-icon-color.png"}}
 
@@ -169,7 +169,8 @@ def build(spec):
         facts = [f'{spec["servings"]} servings', f"{total} min total" if total else None,
                  f'~{n["protein_g"]}g protein' if n.get("protein_g") else None,
                  f'~{n["calories"]} cal' if n.get("calories") else None]
-        facts_html = '<div class="recipe-facts">' + "".join(f"<span>{f}</span>" for f in facts if f) + "</div>"
+        facts_html = ('<div class="recipe-facts"><span class="to-cook">On the to-cook list</span>'
+                      + "".join(f"<span>{f}</span>" for f in facts if f) + "</div>")
         body = f'''<main class="section plain" style="max-width:720px; margin:0 auto;">
   <p class="eyebrow">From the kitchen</p>
   <h1>{rich(title)}</h1>
