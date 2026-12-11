@@ -7,6 +7,7 @@ pages are plain HTML, `css/styles.css`, and small JSON files in `data/`.
 Three weekly posts are made with `scripts/new_post.py` from a JSON spec saved in `posts/`:
 - **Monday: The Weekly Mile** (`kind: roundup`) → `weekly/<date>.html`, listed on /weekly.html
 - **Wednesday: recipe** (`kind: recipe`) → `food/<slug>.html`, listed on /food.html
+  **Paused (Dec 2026)** until Michael picks a photo source; don't publish recipes unless he asks.
 - **Friday: Life outside the splits** (`kind: article`) → `the-long-run/<slug>.html`
   Topic: the first unchecked item in `posts/long-run-topics.md` (Michael edits that list),
   unless something timely fits better that week. Check it off with the post link after publishing.
