@@ -55,7 +55,7 @@
 </main>
 <script>
   function escapeHtml(str) { var d = document.createElement("div"); d.textContent = str == null ? "" : str; return d.innerHTML; }
-  fetch("/data/news.json")
+  fetch("/data/news.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var list = document.getElementById("news-list");
