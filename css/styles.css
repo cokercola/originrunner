@@ -698,6 +698,7 @@ a { color: inherit; }
 .race-count { font-size: 13px; color: var(--text-muted); margin: 4px 0 18px; }
 .race-month h2 { font-size: 16px; color: var(--navy); margin: 28px 0 10px; text-transform: uppercase; letter-spacing: 1px; }
 .race-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.race-item[hidden] { display: none; }
 .race-date { flex: 0 0 56px; text-align: center; background: var(--section-alt); border-radius: 10px; padding: 8px 0; height: fit-content; }
 .race-date .dow { font-size: 10.5px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
 .race-date .day { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.1; }
