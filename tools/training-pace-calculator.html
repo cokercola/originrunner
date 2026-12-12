@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NYPLF5D96B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NYPLF5D96B');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Pace Calculator (VDOT): Easy, Threshold, Interval Paces | OriginRunner</title>
+<meta name="description" content="Free training pace calculator based on Jack Daniels' VDOT system. Enter a recent race time to get your easy, marathon, threshold, interval and repetition paces.">
+<meta name="keywords" content="training pace calculator, VDOT calculator, Jack Daniels running paces, threshold pace calculator, easy run pace, interval pace calculator">
+<meta name="robots" content="index, follow">
+<meta name="author" content="OriginRunner">
+<link rel="canonical" href="https://originrunner.com/tools/training-pace-calculator.html">
+<link rel="icon" type="image/png" href="../assets/logo-icon-color.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OriginRunner">
+<meta property="og:title" content="Training Pace Calculator: Find Your Easy, Threshold and Interval Paces">
+<meta property="og:description" content="Enter a recent race time and get personal training paces using the VDOT system from coach Jack Daniels.">
+<meta property="og:url" content="https://originrunner.com/tools/training-pace-calculator.html">
+<meta property="og:image" content="https://originrunner.com/assets/social-previewOR.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Training Pace Calculator: Find Your Easy, Threshold and Interval Paces">
+<meta name="twitter:description" content="Enter a recent race time and get personal training paces using the VDOT system from coach Jack Daniels.">
+<meta name="twitter:image" content="https://originrunner.com/assets/social-previewOR.png">
+
+<link rel="stylesheet" href="../css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OriginRunner Training Pace Calculator",
+  "url": "https://originrunner.com/tools/training-pace-calculator.html",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any (browser-based)",
+  "description": "Estimates a runner's VDOT from a recent race and calculates easy, marathon, threshold, interval and repetition training paces.",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "OriginRunner",
+    "logo": "https://originrunner.com/assets/logo-icon-color.png"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://originrunner.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Training plans", "item": "https://originrunner.com/training-plans.html" },
+    { "@type": "ListItem", "position": 3, "name": "Training Pace Calculator", "item": "https://originrunner.com/tools/training-pace-calculator.html" }
+  ]
+}
+</script>
+
+<style>
+  .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+  @media (max-width:520px){.pc-grid{grid-template-columns:1fr;}}
+  .pc-field{display:flex;flex-direction:column;gap:6px;}
+  .pc-field label,.pc-field .lbl{font-size:13px;font-weight:600;color:var(--navy);}
+  .pc-field select,.pc-field input{border:1.5px solid #e4e8ee;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;}
+  .pc-field select:focus,.pc-field input:focus{outline:none;border-color:var(--blue);}
+  .pc-field .hint{font-size:12px;color:var(--text-muted);}
+  .pc-time-row{display:flex;gap:8px;}
+  .pc-time-row input{width:100%;text-align:center;}
+  .pc-units{display:flex;border:1.5px solid #e4e8ee;border-radius:8px;overflow:hidden;}
+  .pc-units label{flex:1;text-align:center;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-muted);}
+  .pc-units input{position:absolute;opacity:0;pointer-events:none;}
+  .pc-units label:has(input:checked){background:var(--navy);color:#fff;}
+  .pc-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px 24px;font-size:15px;font-weight:700;cursor:pointer;width:100%;}
+  .pc-btn:hover{background:var(--navy-light);}
+  .pc-error{color:#B42318;font-size:14px;margin-top:12px;display:none;}
+  .pc-results{margin-top:28px;display:none;}
+  .pc-results.show{display:block;}
+  .pc-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--orange-text);margin:0 0 10px;}
+  .pc-vdot{display:flex;align-items:baseline;gap:12px;background:var(--cream);border-left:4px solid var(--orange);border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:22px;}
+  .pc-vdot .num{font-size:34px;font-weight:800;color:var(--navy);line-height:1;}
+  .pc-vdot .txt{font-size:14px;color:var(--text);}
+  .pc-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px;}
+  .pc-table th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;}
+  .pc-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  .pc-table tr:nth-child(even) td{background:#F7F8FA;}
+  .pc-table td.zone{font-weight:700;color:var(--navy);white-space:nowrap;}
+  .pc-table td.pace{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .pc-table td.use{color:var(--text-muted);font-size:13px;}
+  @media (max-width:560px){.pc-table td.use{display:none;}.pc-table th.use{display:none;}}
+  .pc-disclaimer{font-size:12px;color:var(--text-muted);line-height:1.6;border-top:1px solid var(--border);padding-top:14px;}
+  .pc-explain h2{font-size:20px;color:var(--navy);margin:32px 0 10px;}
+  .pc-explain p{line-height:1.65;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="brand">
+    <img src="../assets/logo-icon.png" alt="OriginRunner logo">
+    <div class="brand-text">
+      <span class="wordmark"><span class="origin">ORIGIN</span><span class="runner">RUNNER</span></span>
+      <span class="tagline">Every mile has a start</span>
+    </div>
+  </a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="/news.html">news</a>
+    <a href="/the-long-run.html">the long run</a>
+    <a href="/reviews.html">reviews</a>
+    <a href="/food.html">food</a>
+    <a href="/training-plans.html" aria-current="page">training plans</a>
+    <a href="/races.html">SC races</a>
+    <a href="/tools/race-fueling-calculator.html">fuel calculator</a>
+  </nav>
+</header>
+
+<main>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/training-plans.html">Training plans</a> / Training Pace Calculator</p>
+
+  <header class="article-header">
+    <h1>Training Pace Calculator</h1>
+    <p class="article-dek">Enter a recent race and get your personal easy, threshold, interval and repetition paces, using the VDOT system from coach Jack Daniels.</p>
+  </header>
+
+  <form id="paceForm" novalidate>
+  <div class="pc-grid">
+    <div class="pc-field">
+      <label for="distance">Recent race distance</label>
+      <select id="distance">
+        <option value="1609.344">1 mile</option>
+        <option value="3000">3K</option>
+        <option value="5000" selected>5K</option>
+        <option value="8046.72">5 miles</option>
+        <option value="10000">10K</option>
+        <option value="15000">15K</option>
+        <option value="21097.5">Half marathon</option>
+        <option value="42195">Marathon</option>
+      </select>
+      <span class="hint">Use a race from the last 6-8 weeks, run all-out</span>
+    </div>
+
+    <div class="pc-field">
+      <span class="lbl">Finish time</span>
+      <div class="pc-time-row">
+        <input type="number" id="hours" min="0" max="9" placeholder="Hrs" aria-label="Hours" inputmode="numeric">
+        <input type="number" id="minutes" min="0" max="59" placeholder="Min" aria-label="Minutes" inputmode="numeric">
+        <input type="number" id="seconds" min="0" max="59" placeholder="Sec" aria-label="Seconds" inputmode="numeric">
+      </div>
+      <span class="hint">Example: a 25:30 5K is 0 hrs, 25 min, 30 sec</span>
+    </div>
+
+    <div class="pc-field">
+      <span class="lbl">Show paces per</span>
+      <div class="pc-units" role="radiogroup" aria-label="Pace units">
+        <label><input type="radio" name="units" value="mi" checked>mile</label>
+        <label><input type="radio" name="units" value="km">kilometer</label>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="pc-btn">Calculate my training paces</button>
+  <p class="pc-error" id="error" role="alert"></p>
+  </form>
+
+  <div class="pc-results" id="results" aria-live="polite">
+    <div class="pc-vdot">
+      <span class="num" id="vdotOut">–</span>
+      <span class="txt">is your estimated VDOT, a score of your current running fitness based on that race.</span>
+    </div>
+
+    <p class="pc-kicker">Your training paces</p>
+    <table class="pc-table">
+      <thead><tr><th>Pace</th><th id="unitHead">Per mile</th><th>Per 400m</th><th class="use">Used for</th></tr></thead>
+      <tbody id="paceBody"></tbody>
+    </table>
+
+    <p class="pc-kicker">Equivalent race times</p>
+    <table class="pc-table">
+      <thead><tr><th>Race</th><th>Time</th><th id="raceUnitHead">Pace per mile</th></tr></thead>
+      <tbody id="raceBody"></tbody>
+    </table>
+
+    <div class="pc-disclaimer">
+      These are estimates from the Daniels-Gilbert running formula, so treat them as a starting point. Heat, hills, wind and tired legs all change what a pace feels like. On those days, run by effort. Equivalent race times assume you've trained for that distance. This calculator is OriginRunner's own and isn't affiliated with or endorsed by Jack Daniels.
+    </div>
+  </div>
+
+  <section class="pc-explain">
+    <h2>What the paces mean</h2>
+    <p><strong>Easy (E)</strong> is relaxed, conversational running and should make up most of your week. <strong>Marathon (M)</strong> is your predicted marathon pace. <strong>Threshold (T)</strong> is "comfortably hard," about the pace you could race for an hour, and is used for tempo runs and cruise intervals. <strong>Interval (I)</strong> is close to 5K race pace, used for hard repeats of about 3-5 minutes. <strong>Repetition (R)</strong> is about mile race pace, used for short, fast repeats with full recovery.</p>
+    <h2>Put them to work</h2>
+    <p>Our free <a href="/training-plans.html">beginner and intermediate 10K plans</a> use these paces in every workout. Recheck your paces every 4-6 weeks or after a new race, and update them only when a race says you're fitter, not because a workout felt good.</p>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <span class="footer-brand">ORIGIN<span class="runner">RUNNER</span></span>
+  <div class="footer-links">
+    <a href="/about.html">about</a>
+    <a href="/privacy.html">privacy</a>
+    <a href="/terms.html">terms</a>
+    <a href="/contact.html">contact</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Daniels-Gilbert formulas. v = velocity in meters/min, t = minutes.
+  function vo2(v) { return -4.60 + 0.182258 * v + 0.000104 * v * v; }
+  function pctMax(t) {
+    return 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t);
+  }
+  function vdotFor(meters, minutes) { return vo2(meters / minutes) / pctMax(minutes); }
+  // Velocity (m/min) that needs a given VO2.
+  function velFor(o) {
+    var a = 0.000104, b = 0.182258, c = -4.60 - o;
+    return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+  }
+  // Race time (min) at a distance that matches a VDOT.
+  function raceTime(vdot, meters) {
+    var lo = 1, hi = 1000;
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (vdotFor(meters, mid) > vdot) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  var MILE = 1609.344;
+
+  function fmt(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var ss = (s < 10 ? "0" : "") + s;
+    if (h > 0) return h + ":" + (m < 10 ? "0" : "") + m + ":" + ss;
+    return m + ":" + ss;
+  }
+
+  var form = document.getElementById("paceForm");
+  var errEl = document.getElementById("error");
+  var results = document.getElementById("results");
+  var lastVdot = null, lastDist = null, lastMin = null;
+
+  function units() { return document.querySelector('input[name="units"]:checked').value; }
+
+  function render() {
+    if (lastVdot === null) return;
+    var V = lastVdot;
+    var unitM = units() === "mi" ? MILE : 1000;
+    var unitLbl = units() === "mi" ? "mile" : "km";
+    document.getElementById("unitHead").textContent = "Per " + unitLbl;
+    document.getElementById("raceUnitHead").textContent = "Pace per " + unitLbl;
+
+    function paceAt(velocity, meters) { return meters / velocity * 60; } // seconds
+    var eFast = velFor(V * 0.70), eSlow = velFor(V * 0.62);
+    var tV = velFor(V * 0.88), iV = velFor(V * 0.975);
+    var mV = 42195 / raceTime(V, 42195);
+    var tenV = 10000 / raceTime(V, 10000);
+    var i400 = paceAt(iV, 400), r400 = i400 - 6;
+    var rV = 400 / (r400 / 60);
+
+    var rows = [
+      ["Easy (E)", fmt(paceAt(eFast, unitM)) + "-" + fmt(paceAt(eSlow, unitM)), "", "Most runs, long runs, warm-ups, recovery jogs"],
+      ["Marathon (M)", fmt(paceAt(mV, unitM)), "", "Marathon-specific long runs"],
+      ["Threshold (T)", fmt(paceAt(tV, unitM)), fmt(paceAt(tV, 400)), "Tempo runs and cruise intervals"],
+      ["10K race pace", fmt(paceAt(tenV, unitM)), fmt(paceAt(tenV, 400)), "Race-specific 10K sessions"],
+      ["Interval (I)", fmt(paceAt(iV, unitM)), fmt(i400), "Hard repeats of 3-5 minutes"],
+      ["Repetition (R)", fmt(paceAt(rV, unitM)), fmt(r400) + "<br><span style=\"color:var(--text-muted);font-weight:400;font-size:12px\">200m " + fmt(r400 / 2) + "</span>", "Short fast repeats and strides"]
+    ];
+    document.getElementById("paceBody").innerHTML = rows.map(function (r) {
+      return "<tr><td class=\"zone\">" + r[0] + "</td><td class=\"pace\">" + r[1] +
+        "</td><td class=\"pace\">" + (r[2] || "&ndash;") + "</td><td class=\"use\">" + r[3] + "</td></tr>";
+    }).join("");
+
+    var races = [["1 mile", MILE], ["5K", 5000], ["10K", 10000], ["Half marathon", 21097.5], ["Marathon", 42195]];
+    document.getElementById("raceBody").innerHTML = races.map(function (r) {
+      var t = Math.abs(r[1] - lastDist) < 1 ? lastMin : raceTime(V, r[1]);
+      return "<tr><td class=\"zone\">" + r[0] + "</td><td class=\"pace\">" + fmt(t * 60) +
+        "</td><td class=\"pace\">" + fmt(t * 60 / r[1] * unitM) + "</td></tr>";
+    }).join("");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errEl.style.display = "none";
+    var d = parseFloat(document.getElementById("distance").value);
+    var h = parseInt(document.getElementById("hours").value, 10) || 0;
+    var m = parseInt(document.getElementById("minutes").value, 10) || 0;
+    var s = parseInt(document.getElementById("seconds").value, 10) || 0;
+    var minutes = h * 60 + m + s / 60;
+    var problem = "";
+    if (minutes <= 0) problem = "Enter your finish time.";
+    else if (m > 59 || s > 59 || h < 0 || m < 0 || s < 0) problem = "Minutes and seconds should be between 0 and 59.";
+    else {
+      var v = vdotFor(d, minutes);
+      if (!(v > 0) || v > 85) problem = "That time looks faster than world-record pace. Double-check the distance and time.";
+      else if (v < 20) problem = "That time is outside the range this formula handles well (very slow paces, or walking breaks). Try a shorter race, or run by effort for now.";
+    }
+    if (problem) {
+      errEl.textContent = problem;
+      errEl.style.display = "block";
+      results.classList.remove("show");
+      return;
+    }
+    lastVdot = vdotFor(d, minutes);
+    lastDist = d;
+    lastMin = minutes;
+    document.getElementById("vdotOut").textContent = lastVdot.toFixed(1);
+    render();
+    results.classList.add("show");
+    if (typeof gtag === "function") gtag("event", "pace_calculated", { vdot: Math.round(lastVdot) });
+  });
+
+  document.querySelectorAll('input[name="units"]').forEach(function (r) {
+    r.addEventListener("change", render);
+  });
+})();
+</script>
+</body>
+</html>
