@@ -1,3 +1,16 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "The Weekly Mile: Dec 14, 2026",
+      "blurb": "Battocletti makes European cross country history, and Izewski and Rogers win The Marathon Project",
+      "url": "weekly/2026-12-14.html",
+      "image": "assets/2026-12-14-cover-600.webp",
+      "alt": "The Weekly Mile: Dec 14, 2026",
+      "tag": "news",
+      "tag_color": "#5A9BFF",
+      "date": "2026-12-14",
+      "display_date": "Dec 14, 2026",
+      "ai_assisted": true
+    }
+  ]
 }
