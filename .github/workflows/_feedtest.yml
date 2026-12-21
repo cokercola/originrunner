@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.11'}
-      - run: pip install -q feedparser requests && python scripts/_feedtest.py
+      - run: pip install -q feedparser requests && python scripts/fetch_news.py && echo JSONSTART && cat data/news.json
