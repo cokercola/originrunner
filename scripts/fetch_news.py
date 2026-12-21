@@ -18,7 +18,7 @@ import requests
 # Only sites that let automated readers fetch their feed. All tested from GitHub
 # Actions on Dec 20, 2026.
 FEEDS = [
-    {"url": "https://runblogrun.com/feed", "source": "RunBlogRun", "color": "#85B7EB"},
+    {"url": "https://runblogrun.com/feed", "source": "RunBlogRun", "color": "#85B7EB", "reposts": True},
     {"url": "https://www.letsrun.com/feed/", "source": "LetsRun", "color": "#F2C14E"},
     {"url": "https://www.irunfar.com/feed", "source": "iRunFar", "color": "#97C459"},
     {"url": "https://run.outsideonline.com/feed/", "source": "Outside Run", "color": "#B79CED"},
@@ -57,6 +57,18 @@ def clean_excerpt(summary):
     if len(text) > EXCERPT_LEN:
         text = text[:EXCERPT_LEN].rsplit(" ", 1)[0].rstrip(" ,.;:") + "..."
     return text
+
+
+def is_repost(title, summary, this_year):
+    """
+    For feeds marked "reposts": True, which re-date old stories as new. Skips a
+    story that says it was posted before, or whose title or opening lines
+    mention a year at least two years back.
+    """
+    text = title + " " + clean_text(summary)[:300]
+    if re.search(r"\b(re-?posted|re-?published|originally (posted|published|ran|appeared))\b", text, re.I):
+        return True
+    return any(int(y) <= this_year - 2 for y in re.findall(r"\b(?:19|20)\d\d\b", text))
 
 
 def get_image_from_feed(entry):
@@ -160,6 +172,9 @@ def main():
                 continue
             pub_dt = datetime.fromtimestamp(timegm(pub), tz=timezone.utc)
             if pub_dt < cutoff:
+                continue
+            if feed.get("reposts") and is_repost(title, entry.get("summary", ""), pub_dt.year):
+                print(f"  skipped repost: {title}")
                 continue
             items.append(
                 {
