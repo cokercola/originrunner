@@ -1,38 +1,60 @@
 """
 Fetches the latest headlines from a handful of real running-news RSS feeds
-and writes the top 4 (by publish date) to data/news.json for the homepage
-to render. Run automatically once a day by .github/workflows/update-news.yml
+and writes the newest ones to data/news.json. /news.html lists them all; the
+homepage picks three, from three different sources where it can. Run automatically once a day by .github/workflows/update-news.yml
 """
 
+import html
 import json
 import re
-from datetime import datetime, timezone
-from time import mktime
+import sys
+from calendar import timegm
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin, urlparse, quote
 
 import feedparser
 import requests
 
+# Only sites that let automated readers fetch their feed. All tested from GitHub
+# Actions on Dec 20, 2026.
 FEEDS = [
     {"url": "https://runblogrun.com/feed", "source": "RunBlogRun", "color": "#85B7EB"},
-    {"url": "https://trailrunner.com/trail-news/feed", "source": "Trail Runner", "color": "#F0997B"},
-    {"url": "https://ultrarunning.com/feed", "source": "UltraRunning Magazine", "color": "#97C459"},
+    {"url": "https://www.letsrun.com/feed/", "source": "LetsRun", "color": "#F2C14E"},
+    {"url": "https://www.irunfar.com/feed", "source": "iRunFar", "color": "#97C459"},
+    {"url": "https://run.outsideonline.com/feed/", "source": "Outside Run", "color": "#B79CED"},
+    {"url": "https://trailrunnermag.com/feed/", "source": "Trail Runner", "color": "#F0997B"},
+    {"url": "https://athleticsweekly.com/feed/", "source": "Athletics Weekly", "color": "#6CC5B9"},
+    {"url": "https://trackandfieldnews.com/feed/", "source": "Track & Field News", "color": "#E58FB1"},
+    {"url": "https://www.rrca.org/feed/", "source": "RRCA", "color": "#A9B4C6"},
 ]
 
-MAX_ITEMS = 12       # the homepage shows the first 4; /news.html shows them all
-MAX_PER_SOURCE = 4
+# Product roundups and paid posts aren't news.
+SKIP_LINK_PARTS = ("/gear/", "/shoe-reviews/", "/aw-promotion/", "/sponsored/")
+
+MAX_ITEMS = 16
+MAX_PER_SOURCE = 2
+MAX_AGE_DAYS = 30
 EXCERPT_LEN = 160
 REQUEST_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": "OriginRunnerNews/1.0 (+https://originrunner.com/about.html)",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }
 
 
+def clean_text(value):
+    """Plain text: no tags, no &#8217; style codes, no doubled spaces."""
+    text = html.unescape(re.sub(r"<[^<]+?>", " ", value or ""))
+    text = html.unescape(re.sub(r"</?[a-zA-Z][^<>]*>", " ", text))
+    text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+([,.;:!?])", r"\1", text)
+
+
 def clean_excerpt(summary):
-    text = re.sub("<[^<]+?>", "", summary or "").strip()
+    text = clean_text(summary)
+    text = re.sub(r"\s*The post .{0,300} (?:appeared )?first (?:appeared )?on .*$", "", text)
     if len(text) > EXCERPT_LEN:
-        text = text[:EXCERPT_LEN].rsplit(" ", 1)[0] + "..."
+        text = text[:EXCERPT_LEN].rsplit(" ", 1)[0].rstrip(" ,.;:") + "..."
     return text
 
 
@@ -54,14 +76,14 @@ def get_image_from_feed(entry):
                     image = link.get("href")
                     break
         if not image:
-            html_blobs = []
+            blobs = []
             if entry.get("summary"):
-                html_blobs.append(entry.get("summary"))
+                blobs.append(entry.get("summary"))
             if entry.get("content"):
                 for c in entry.get("content"):
                     if c.get("value"):
-                        html_blobs.append(c.get("value"))
-            for blob in html_blobs:
+                        blobs.append(c.get("value"))
+            for blob in blobs:
                 match = re.search(r'<img[^>]+src="([^"]+)"', blob)
                 if match:
                     image = match.group(1)
@@ -111,24 +133,37 @@ def proxy_image(url):
 
 def main():
     items = []
+    dead = []
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
     for feed in FEEDS:
-        # A browser-like User-Agent: some feeds return nothing to the default
-        # feedparser agent, which is why only one source was showing up.
-        parsed = feedparser.parse(feed["url"], agent=REQUEST_HEADERS["User-Agent"])
-        status = getattr(parsed, "status", "n/a")
-        print(f"{feed['source']}: HTTP {status}, {len(parsed.entries)} entries"
-              + (f" (parse problem: {parsed.bozo_exception})" if parsed.bozo and not parsed.entries else ""))
-        for entry in parsed.entries[:6]:
+        entries, problem = [], ""
+        try:
+            resp = requests.get(feed["url"], headers=REQUEST_HEADERS, timeout=20)
+            resp.raise_for_status()
+            entries = feedparser.parse(resp.content).entries
+            problem = "" if entries else "no stories in the feed"
+        except requests.RequestException as err:
+            problem = str(err)
+        print(f"{feed['source']}: {len(entries)} entries {problem}")
+        if problem:
+            dead.append(feed["source"])
+            # Shows as a yellow warning on the run's page in GitHub Actions.
+            print(f"::warning title=News source not working::{feed['source']}: {problem}")
+        for entry in entries:
+            link = entry.get("link", "")
             pub = entry.get("published_parsed") or entry.get("updated_parsed")
-            pub_dt = (
-                datetime.fromtimestamp(mktime(pub), tz=timezone.utc)
-                if pub
-                else datetime.now(timezone.utc)
-            )
+            title = clean_text(entry.get("title", ""))
+            if not (pub and title and link.startswith(("https://", "http://"))):
+                continue
+            if any(part in link for part in SKIP_LINK_PARTS):
+                continue
+            pub_dt = datetime.fromtimestamp(timegm(pub), tz=timezone.utc)
+            if pub_dt < cutoff:
+                continue
             items.append(
                 {
-                    "title": entry.get("title", "Untitled"),
-                    "link": entry.get("link", "#"),
+                    "title": title,
+                    "link": link,
                     "excerpt": clean_excerpt(entry.get("summary", "")),
                     "source": feed["source"],
                     "source_color": feed["color"],
@@ -137,6 +172,10 @@ def main():
                     "image": get_image_from_feed(entry),
                 }
             )
+
+    if not items:
+        print("::error::Every news source failed; keeping the old headlines.")
+        sys.exit(1)
 
     items.sort(key=lambda x: x["timestamp"], reverse=True)
 
@@ -156,7 +195,7 @@ def main():
 
     # Only hit the network for full pages on the handful of items we're actually keeping
     for item in items:
-        if not item["image"] and item["link"] != "#":
+        if not item["image"]:
             item["image"] = get_image_from_page(item["link"])
         item["image"] = proxy_image(item["image"])
 
