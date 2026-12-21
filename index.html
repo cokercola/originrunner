@@ -419,7 +419,14 @@
         list.innerHTML = '<p class="home-muted">No headlines available right now. Check back soon.</p>';
         return;
       }
-      list.innerHTML = data.items.slice(0, 3).map(function (item) {
+      // Newest first, but one story per source before any source repeats.
+      var seen = {}, picks = [], extra = [];
+      data.items.forEach(function (item) {
+        if (seen[item.source]) { extra.push(item); return; }
+        seen[item.source] = true;
+        picks.push(item);
+      });
+      list.innerHTML = picks.concat(extra).slice(0, 3).map(function (item) {
         var thumb = item.image
           ? '<img src="' + item.image + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">'
           : '';
