@@ -53,6 +53,7 @@ def clean_text(value):
 def clean_excerpt(summary):
     text = clean_text(summary)
     text = re.sub(r"\s*The post .{0,300} (?:appeared )?first (?:appeared )?on .*$", "", text)
+    text = re.sub(r"\s*(?:\[(?:…|\.{3})\]|(?:…|\.{3})?\s*Read [Mm]ore\W*)$", "...", text)
     if len(text) > EXCERPT_LEN:
         text = text[:EXCERPT_LEN].rsplit(" ", 1)[0].rstrip(" ,.;:") + "..."
     return text
