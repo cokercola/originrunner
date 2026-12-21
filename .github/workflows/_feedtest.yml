@@ -1,0 +1,14 @@
+name: Feed test
+on:
+  push:
+    branches: [test-news-feeds]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11'}
+      - run: pip install -q feedparser requests && python scripts/_feedtest.py
