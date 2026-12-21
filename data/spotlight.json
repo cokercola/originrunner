@@ -2,6 +2,23 @@
   "_note": "Shop Local spotlight on the homepage. Newest first; the homepage shows items[0]. Only use details from the store's own website.",
   "items": [
     {
+      "start": "2026-12-20",
+      "name": "Black Dog Running Company",
+      "url": "https://blackdogrunning.com/",
+      "site_label": "blackdogrunning.com",
+      "image": "https://blackdogrunning.com/wp-content/uploads/2025/10/AMF_1013-683x1024.jpg",
+      "image_alt": "Runners walking past the Black Dog Running Co. storefront in Myrtle Beach",
+      "kind": "Running & walking shoes, fittings & Run Club",
+      "description": "A locally run shop for runners and walkers, open since 2012. Staff check your gait and fit you from 11 shoe brands, and custom-molded orthotics are made while you wait. Run Club meets Thursdays at 6pm and Saturdays at 7am, walkers welcome.",
+      "address": "1600 Farrow Parkway B1, Myrtle Beach, SC 29577",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=1600+Farrow+Parkway+B1+Myrtle+Beach+SC+29577",
+      "hours": "Mon-Fri 10-6 · Sat 10-5 · Sun 12-4",
+      "phone": "(843) 839-1174",
+      "social": [
+        { "label": "Facebook", "url": "https://www.facebook.com/blackdogrunningco" }
+      ]
+    },
+    {
       "start": "2026-12-11",
       "name": "Naturally Outdoors",
       "url": "https://www.naturallyoutdoors.com/",
