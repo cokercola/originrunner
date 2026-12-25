@@ -8,7 +8,6 @@ Edit freely: reorder, delete, or add ideas anywhere. A line starting with `- [ ]
 up next; `- [x]` is done.
 
 ## Up next (roughly in season order)
-- [ ] How to pick your first race of the new year (with SC races January to March)
 - [ ] Setting running goals you'll actually keep
 - [ ] Running in the rain: gear, footing and when to skip it
 - [ ] Treadmill miles that don't feel like punishment
@@ -33,6 +32,7 @@ up next; `- [x]` is done.
 - [ ] Cross-training on rest days: biking, swimming and walking
 
 ## Done
+- [x] How to pick your first race of the new year (with SC races January to March) — /the-long-run/how-to-pick-your-first-race-of-the-new-year.html
 - [x] Running through the holidays: keeping a routine without the guilt — /the-long-run/running-through-the-holidays.html
 - [x] What to wear for winter running in South Carolina — /the-long-run/what-to-wear-winter-running-south-carolina.html
 - [x] Rules of the road: traffic safety for new runners — /the-long-run/rules-of-the-road-traffic-safety-for-new-runners.html
