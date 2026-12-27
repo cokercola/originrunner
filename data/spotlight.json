@@ -2,6 +2,21 @@
   "_note": "Shop Local spotlight on the homepage. Newest first; the homepage shows items[0]. Only use details from the store's own website.",
   "items": [
     {
+      "start": "2026-12-27",
+      "name": "Strictly Running",
+      "url": "https://strictlyrunning.com/",
+      "site_label": "strictlyrunning.com",
+      "image": "social-preview.png",
+      "image_alt": "OriginRunner",
+      "kind": "Running shop, local races & coaching",
+      "description": "A running store on Devine Street in Columbia that offers retail, coaching and an education center. Strictly Running also keeps a calendar of races around South Carolina, with online registration and results on its website.",
+      "address": "2515 Devine Street, Columbia, SC 29205",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=2515+Devine+Street+Columbia+SC+29205",
+      "hours": "Mon-Sat 10-6 · Sun 2-6",
+      "phone": "(803) 799-4786",
+      "social": []
+    },
+    {
       "start": "2026-12-20",
       "name": "Black Dog Running Company",
       "url": "https://blackdogrunning.com/",
